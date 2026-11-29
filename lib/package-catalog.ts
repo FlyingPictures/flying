@@ -34,6 +34,7 @@ export interface PackageOffer {
   }[];
 }
 
+// Ventas confirmó el número de pasajeros incluidos en los paquetes el 24 de noviembre de 2026.
 export const NEW_PACKAGE_OFFERS: Record<NewPackageSlug, PackageOffer> = {
   classic: {
     names: { es: "Vuelo Esencial", en: "Essential Flight" }, mode: "shared",
@@ -47,7 +48,10 @@ export const NEW_PACKAGE_OFFERS: Record<NewPackageSlug, PackageOffer> = {
   },
   vip: {
     names: { es: "Premium - VIP", en: "Premium - VIP" }, mode: "private",
-    pricing: { primary: 22500, secondary: null, model: "perPackage", includedPeople: null, minimumPeople: null },
+    pricing: {
+      primary: 22500, secondary: null, model: "perPackage", includedPeople: 4, minimumPeople: null,
+      guestInquiry: "largerGroupWithCompanions",
+    },
     priceSource: "Paquetes!D13", bookingUrl: PEEK_BOOKING_URLS.vip,
     additionalPassengers: [
       { category: "adult", observedAmount: 4559, source: "Paquetes!D51", status: "pendingConfirmation" },
@@ -57,7 +61,10 @@ export const NEW_PACKAGE_OFFERS: Record<NewPackageSlug, PackageOffer> = {
   },
   celebration: {
     names: { es: "Celebración", en: "Celebration" }, mode: "private",
-    pricing: { primary: 11999, secondary: null, model: "perPackage", includedPeople: null, minimumPeople: 2 },
+    pricing: {
+      primary: 11999, secondary: null, model: "perPackage", includedPeople: 2, minimumPeople: 2,
+      guestInquiry: "additionalSeatsOrCompanions",
+    },
     priceSource: "Paquetes!E13", bookingUrl: PEEK_BOOKING_URLS.celebration,
     additionalPassengers: [
       { category: "guest", observedAmount: 2799, source: "Paquetes!E63", status: "pendingConfirmation" },
@@ -65,7 +72,10 @@ export const NEW_PACKAGE_OFFERS: Record<NewPackageSlug, PackageOffer> = {
   },
   journey: {
     names: { es: "Viajero", en: "Traveler" }, mode: "shared",
-    pricing: { primary: 7999, secondary: null, model: "perPackage", includedPeople: null, minimumPeople: 2 },
+    pricing: {
+      primary: 7999, secondary: null, model: "perPackage", includedPeople: 2, minimumPeople: 2,
+      includedUnit: "passengers", guestInquiry: "largerGroup",
+    },
     priceSource: "Paquetes!F13; Peek D06ep verificado 2026-10-16", bookingUrl: PEEK_BOOKING_URLS.journey,
     additionalPassengers: [
       { category: "guest", observedAmount: 1450, source: "Paquetes!F53", status: "pendingConfirmation" },
@@ -73,7 +83,10 @@ export const NEW_PACKAGE_OFFERS: Record<NewPackageSlug, PackageOffer> = {
   },
   private: {
     names: { es: "Experiencia en Globo Privada", en: "Private Balloon Experience" }, mode: "private",
-    pricing: { primary: 11499, secondary: null, model: "perPackage", includedPeople: null, minimumPeople: 2 },
+    pricing: {
+      primary: 11499, secondary: null, model: "perPackage", includedPeople: 2, minimumPeople: 2,
+      guestInquiry: "additionalSeatsOrCompanions",
+    },
     priceSource: "Paquetes!G13", bookingUrl: PEEK_BOOKING_URLS.private,
     additionalPassengers: [
       { category: "guest", observedAmount: 1999, source: "Paquetes!G59", status: "pendingConfirmation" },

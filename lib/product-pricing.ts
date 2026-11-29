@@ -5,12 +5,16 @@ type PricingBase = {
   secondary: number | null;
 };
 
+type GuestInquiry = "largerGroup" | "largerGroupWithCompanions" | "additionalSeatsOrCompanions";
+
 export type ProductPricing = { model: "customQuote"; primary: null; secondary: null } | PricingBase & (
   | { model: "perPerson" | "privateForTwo" | "voucher" }
   | {
       model: "perPackage";
       includedPeople: number | null;
       minimumPeople: number | null;
+      includedUnit?: "passengers";
+      guestInquiry?: GuestInquiry;
     }
 );
 
@@ -41,7 +45,13 @@ const LABELS = {
     onRequest: "Consultar precio",
     from: "Desde",
     includedPending: "Confirma cuántas personas incluye el paquete y el total de tu grupo.",
-    included: (count: number) => `Incluye ${count} ${count === 1 ? "persona" : "personas"}.`,
+    includedPeople: (count: number) => `Incluye ${count} ${count === 1 ? "persona" : "personas"}`,
+    includedPassengers: (count: number) => `Incluye ${count} ${count === 1 ? "pasajero" : "pasajeros"}`,
+    guestInquiries: {
+      largerGroup: "¿Tu grupo es mayor? Contáctanos para añadir lugares adicionales.",
+      largerGroupWithCompanions: "¿Tu grupo es mayor? Contáctanos para añadir pasajeros o acompañantes en tierra.",
+      additionalSeatsOrCompanions: "¿Te acompañan más personas? Contáctanos para añadir lugares adicionales o acompañantes en tierra.",
+    },
     minimum: (count: number) => `Mínimo ${count} ${count === 1 ? "persona" : "personas"}.`,
   },
   en: {
@@ -56,7 +66,13 @@ const LABELS = {
     onRequest: "Ask for pricing",
     from: "From",
     includedPending: "Confirm how many guests the package includes and your group's total.",
-    included: (count: number) => `Includes ${count} ${count === 1 ? "guest" : "guests"}.`,
+    includedPeople: (count: number) => `Includes ${count} ${count === 1 ? "guest" : "guests"}`,
+    includedPassengers: (count: number) => `Includes ${count} ${count === 1 ? "passenger" : "passengers"}`,
+    guestInquiries: {
+      largerGroup: "Is your group larger? Contact us to add seats.",
+      largerGroupWithCompanions: "Is your group larger? Contact us to add passengers or non-flying guests.",
+      additionalSeatsOrCompanions: "Are more people joining you? Contact us to add seats or non-flying guests.",
+    },
     minimum: (count: number) => `Minimum ${count} ${count === 1 ? "guest" : "guests"}.`,
   },
 } as const;
@@ -78,7 +94,22 @@ export function getPriceDisplay(
     return { rows: [], headline: labels.customQuote, summary: labels.customQuote, unitLabel: labels.personalService, note: null };
   }
 
-  const unitLabel = labels[pricing.model];
+  let unitLabel: string = labels[pricing.model];
+  const conditions: string[] = [];
+  if (pricing.model === "perPackage") {
+    const { includedPeople, minimumPeople, includedUnit, guestInquiry } = pricing;
+    if (minimumPeople !== null && minimumPeople !== includedPeople) conditions.push(labels.minimum(minimumPeople));
+    if (includedPeople === null) {
+      conditions.push(labels.includedPending);
+    } else {
+      const inclusion = includedUnit === "passengers" ? labels.includedPassengers : labels.includedPeople;
+      const includedLabel = inclusion(includedPeople);
+      unitLabel = `${unitLabel} (${includedLabel.toLowerCase()})`;
+      const includedNote = guestInquiry ? labels.includedPassengers(includedPeople) : includedLabel;
+      conditions.push(`${includedNote}.`);
+      if (guestInquiry) conditions.push(labels.guestInquiries[guestInquiry]);
+    }
+  }
   const rows: PriceRow[] = [];
   if (pricing.primary !== null) {
     rows.push({ label: unitLabel, amount: pricing.primary, formattedAmount: formatMxn(pricing.primary) });
@@ -94,10 +125,5 @@ export function getPriceDisplay(
 
   const headline = pricing.primary === null ? labels.onRequest : formatMxn(pricing.primary);
   const summary = pricing.primary === null ? labels.onRequest : `${labels.from} ${headline}`;
-  const conditions: string[] = [];
-  if (pricing.model === "perPackage") {
-    if (pricing.minimumPeople !== null) conditions.push(labels.minimum(pricing.minimumPeople));
-    conditions.push(pricing.includedPeople === null ? labels.includedPending : labels.included(pricing.includedPeople));
-  }
   return { rows, headline, summary, unitLabel, note: conditions.length ? conditions.join(" ") : null };
 }

@@ -4,6 +4,8 @@ import test from "node:test";
 import { getPriceDisplay } from "../lib/product-pricing.ts";
 import { NEW_PACKAGE_OFFERS, NEW_PACKAGE_SLUGS } from "../lib/package-catalog.ts";
 
+const confirmedPackageSizes = { vip: 4, celebration: 2, journey: 2, private: 2 };
+
 test("new package prices match the source and the verified Traveler Peek price", async () => {
   const matrix = JSON.parse(await readFile(new URL("../docs/matriz-comercial-paquetes-2026-09-30.json", import.meta.url), "utf8"));
   assert.equal(NEW_PACKAGE_SLUGS.length, 7);
@@ -26,24 +28,43 @@ test("new package prices match the source and the verified Traveler Peek price",
     assert.equal(offer.pricing.primary, source.id === "journey" ? 7999 : source.basePrice.commercialStatus === "pending_confirmation" ? null : source.basePrice.value);
     assert.equal(offer.pricing.secondary, source.childPrice?.value ?? null);
     if (offer.pricing.model === "perPackage") {
-      assert.equal(offer.pricing.includedPeople, null);
+      assert.equal(offer.pricing.includedPeople, confirmedPackageSizes[source.id]);
       assert.equal(offer.pricing.minimumPeople, source.group.minimumBookingPeople);
     }
   }
 });
 
 for (const locale of ["es", "en"]) {
-  test(`${locale}: packages are billed once, not as adult or child fares`, () => {
-    const display = getPriceDisplay(NEW_PACKAGE_OFFERS.vip.pricing, locale);
-    assert.equal(display.rows.length, 1);
-    assert.equal(display.rows[0].amount, 22500);
-    assert.equal(display.unitLabel, locale === "es" ? "Precio por paquete" : "Price per package");
-    assert.match(display.note, locale === "es" ? /Confirma cuántas personas/ : /Confirm how many guests/);
-    assert.doesNotMatch(display.note, /4/);
+  test(`${locale}: confirmed package sizes appear in the single price row and the booking note`, () => {
+    const expectedNotes = locale === "es" ? {
+      vip: "Incluye 4 pasajeros. ¿Tu grupo es mayor? Contáctanos para añadir pasajeros o acompañantes en tierra.",
+      celebration: "Incluye 2 pasajeros. ¿Te acompañan más personas? Contáctanos para añadir lugares adicionales o acompañantes en tierra.",
+      journey: "Incluye 2 pasajeros. ¿Tu grupo es mayor? Contáctanos para añadir lugares adicionales.",
+    } : {
+      vip: "Includes 4 passengers. Is your group larger? Contact us to add passengers or non-flying guests.",
+      celebration: "Includes 2 passengers. Are more people joining you? Contact us to add seats or non-flying guests.",
+      journey: "Includes 2 passengers. Is your group larger? Contact us to add seats.",
+    };
+    for (const [slug, count] of Object.entries(confirmedPackageSizes)) {
+      const display = getPriceDisplay(NEW_PACKAGE_OFFERS[slug].pricing, locale);
+      const guests = slug === "journey"
+        ? (locale === "es" ? "pasajeros" : "passengers")
+        : (locale === "es" ? "personas" : "guests");
+      const expectedLabel = locale === "es"
+        ? `Precio por paquete (incluye ${count} ${guests})`
+        : `Price per package (includes ${count} ${guests})`;
+      assert.equal(display.rows.length, 1, slug);
+      assert.equal(display.rows[0].label, expectedLabel, slug);
+      assert.equal(display.unitLabel, expectedLabel, slug);
+      assert.equal(display.note, expectedNotes[slug === "private" ? "celebration" : slug], slug);
+    }
   });
 
   test(`${locale}: a minimum does not become included passenger count`, () => {
-    const display = getPriceDisplay(NEW_PACKAGE_OFFERS.celebration.pricing, locale);
+    const display = getPriceDisplay({
+      model: "perPackage", primary: 11999, secondary: null, includedPeople: null, minimumPeople: 2,
+    }, locale);
+    assert.equal(display.unitLabel, locale === "es" ? "Precio por paquete" : "Price per package");
     assert.match(display.note, locale === "es" ? /Mínimo 2 personas/ : /Minimum 2 guests/);
     assert.doesNotMatch(display.note, locale === "es" ? /Incluye 2/ : /Includes 2/);
   });
@@ -52,7 +73,6 @@ for (const locale of ["es", "en"]) {
     const display = getPriceDisplay(NEW_PACKAGE_OFFERS.journey.pricing, locale);
     assert.equal(display.rows.length, 1);
     assert.equal(display.rows[0].amount, 7999);
-    assert.equal(display.unitLabel, locale === "es" ? "Precio por paquete" : "Price per package");
     assert.equal(display.headline, "$7,999 MXN");
     assert.match(display.summary, /\$7,999 MXN/);
     assert.doesNotMatch(JSON.stringify(display), /8,099|8099|Ask for pricing|Consultar precio|\$0/);
