@@ -77,6 +77,13 @@ const itineraryPhotos: Partial<Record<ProductSlug, readonly (string | null)[]>> 
   journey: [approved.n963, approved.b2414, selected.sharedFlight, approved.b3118, approved.n637],
   celebration: [approved.n1151, approved.b2827, approved.b2365, approved.b2664, approved.n1051],
   private: [approved.n959, approved.boarding, selected.privateBasket, selected.toast, approved.n1014],
+  charter: [
+    null, // Awaiting a photo of the private pickup and concierge.
+    approved.n963,
+    selected.charter,
+    selected.snacks,
+    approved["ground-visit"],
+  ],
   vip: [null, approved.n365],
 };
 
