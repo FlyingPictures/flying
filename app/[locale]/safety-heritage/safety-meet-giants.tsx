@@ -1,4 +1,4 @@
-import { CloudinaryImage } from '@/components/CloudinaryImage'
+import { CloudinaryPhoto } from '@/components/CloudinaryPhoto'
 import { SAFETY_FLEET, type FleetBalloon } from '@/lib/safety-fleet'
 import { getTranslations } from 'next-intl/server'
 
@@ -50,7 +50,7 @@ function BalloonCard({
   return (
     <figure className="group relative aspect-[3/4] min-w-0 overflow-hidden rounded-(--radius) bg-[#123441] shadow-[0_14px_35px_rgba(5,25,34,0.13)] sm:aspect-[4/5]">
       {balloon.publicId ? (
-        <CloudinaryImage
+        <CloudinaryPhoto
           publicId={balloon.publicId}
           alt={photoAlt}
           fill

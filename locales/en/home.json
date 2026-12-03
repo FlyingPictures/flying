@@ -49,7 +49,7 @@
       },
       "safety": {
         "title": "Safety Always Comes First.",
-        "description": "Our pilots are licensed. Some have flown at festivals and on projects outside Mexico. Every flight includes passenger insurance and a traditional toast after landing.",
+        "description": "At Flying Pictures México, every flight follows the standards of a professional aviation company. All our pilots are certified, and half of our flight team hold international licences and have flown in other parts of the world. Our aviation commander oversees their work directly, so that every takeoff, flight and landing follows the weather assessment procedures and safety protocols used in commercial aviation.",
         "button": "Meet our fleet"
       }
     }
@@ -64,8 +64,8 @@
         "description": "We primarily fly Cameron Balloons of the United Kingdom, widely regarded as the benchmark in global balloon design and manufacture. Engineered for performance, safety, and enduring quality, they reflect the standards to which we hold every flight."
       },
       {
-        "title": "The One-Flight Rule.",
-        "description": "By restricting daily departures, we preserve a measured pace and a more considered passenger experience, ensuring exceptional flights above the Teotihuacán Valley and its timeless pyramids."
+        "title": "One Morning Departure",
+        "description": "We schedule a single departure during the morning’s most stable weather window. Our ground crew can focus on that launch, from coordinating logistics to assessing the wind and supervising takeoff. That gives you time and space to enjoy an unhurried flight over the Teotihuacán Valley."
       },
       {
         "title": "A British Mind, a Mexican Heart.",
@@ -102,8 +102,8 @@
     "heading": "Weather Intelligence: We never leave safety to chance.",
     "description": "Our flight decisions are guided by real-time meteorological data, advanced forecasting, and disciplined risk assessment. In aviation, the environment dictates the operation and we respect its parameters to ensure your absolute safety.",
     "safetyPromise": {
-      "title": "The Safety Promise",
-      "description": "If the weather is not suitable, we don't fly. We would rather keep you on the ground than risk you in the air.",
+      "title": "Our Safety Promise",
+      "description": "At Flying Pictures México, we assess the weather before every launch. A scheduled departure goes ahead only when we have verified that conditions are safe. If the wind or atmospheric conditions fall outside the safety limits set by our aviation commander, our fleet stays on the ground. Passenger safety guides every decision.",
       "cta": "View our Safety Protocols"
     },
     "viewPromise": {

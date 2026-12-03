@@ -3,6 +3,8 @@ import { HeroBackgroundVideo } from "@/components/HeroBackgroundVideo";
 import { Button } from "@/components/ui/button";
 import { getLocale, getTranslations } from "next-intl/server";
 import { IMAGES } from "@/lib/images";
+import { packageCovers } from "@/lib/package-photos";
+import { CloudinaryPhoto } from "@/components/CloudinaryPhoto";
 import { cloudinaryUrl } from "@/lib/cloudinary";
 import {
   PRODUCT_PRICING,
@@ -99,13 +101,12 @@ export async function FlightHero() {
 
         <aside className="hidden overflow-hidden rounded-[1.75rem] border border-background/20 bg-background/92 text-secondary shadow-[0_28px_90px_rgba(0,0,0,0.28)] backdrop-blur-xl lg:block">
           <div className="relative aspect-[16/9] overflow-hidden">
-            <CloudinaryImage
-              publicId={IMAGES.product.gallery.transport[0]}
+            <CloudinaryPhoto
+              publicId={packageCovers.transport}
               alt={t("recommendedImageAlt")}
               fill
               sizes="390px"
               className="h-full w-full object-cover object-[center_48%]"
-              objectFit="cover"
             />
             <div className="absolute inset-0 bg-linear-to-t from-secondary/70 via-transparent to-transparent" />
             <span className="absolute left-5 top-5 rounded-full bg-primary px-3 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-secondary">

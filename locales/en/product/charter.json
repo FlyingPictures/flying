@@ -1,6 +1,6 @@
 {
   "hero": {
-    "subtitle": "YOUR DAY, AT YOUR OWN PACE."
+    "subtitle": "Your flight, your day"
   },
   "rating": {
     "score": 4.8,
@@ -8,40 +8,35 @@
   },
   "description": {
     "title": "A private flight over Teotihuacán",
-    "paragraph": "Ideal for groups, families or couples who want privacy and a flexible itinerary. Fly privately over the Teotihuacán Valley in the early morning in a compartmented Cameron Balloons basket. Executive transport from your pickup point and a reserved brunch complete the day."
+    "paragraph": "FPM Private Charter brings together the privacy, comfort and technical precision of a private balloon flight. Your day begins at your door in Mexico City and takes you into the sky over Teotihuacán, with an itinerary tailored to milestone celebrations, engagements and special trips."
   },
   "itinerary": {
-    "title": "Your experience",
+    "title": "The experience",
     "steps": [
       {
         "time": "Pickup in Mexico City",
-        "title": "Private executive transfer",
-        "description": "Your bilingual guide meets you at the agreed pickup point."
+        "title": "Private transfer and dedicated concierge",
+        "description": "Your private round-trip Premium Ground Transfer begins at your home or accommodation. When you request a quote, confirm whether a bilingual guide will accompany your group from pickup."
       },
       {
         "time": "Before the flight",
-        "title": "Welcome coffee",
-        "description": "Enjoy a coffee break while the team prepares you for boarding."
+        "title": "Welcome at the Flight Port",
+        "description": "Enjoy a pre-flight coffee break and a light buffet breakfast while the crew prepares the balloon for takeoff under strict aviation protocols."
       },
       {
-        "time": "Early morning",
-        "title": "Private flight",
-        "description": "Fly over the Teotihuacán Valley in a compartmented Cameron Balloons basket."
+        "time": "In the air",
+        "title": "Private balloon flight",
+        "description": "Fly over the Teotihuacán Valley in the early morning in a compartmented Cameron Balloons basket reserved exclusively for your group."
       },
       {
-        "time": "On landing",
-        "title": "Toast and flight certificate",
-        "description": "Celebrate with a traditional toast and receive your flight certificate."
+        "time": "After landing",
+        "title": "Champagne toast, flight certificate and photography",
+        "description": "A dedicated waiter serves canapés and snacks with French Champagne for the traditional toast. You receive a personalized flight certificate and full coverage under our aviation insurance policy. The included Flight Media package captures your flight in professional photographs and video."
       },
       {
-        "time": "During your day",
-        "title": "Archaeological site",
-        "description": "Visit the Teotihuacán archaeological site with your bilingual guide."
-      },
-      {
-        "time": "Brunch and return",
-        "title": "Club Campestre",
-        "description": "Enjoy your reserved brunch before your private return transfer to Mexico City."
+        "time": "After the flight",
+        "title": "Archaeological visit and brunch",
+        "description": "Enjoy priority admission to the archaeological site, followed by an exclusive brunch at Club Campestre before your return to Mexico City."
       }
     ]
   },
@@ -52,59 +47,58 @@
   },
   "details": {
     "included": [
-      "Private charter and flight services: exclusive flight, pre-flight coffee break, traditional toast, flight certificate and aviation insurance.",
-      "Premium ground transfer: private round-trip transport from Mexico City with a dedicated bilingual guide from pickup.",
-      "Culture and dining: archaeological site admission and brunch at Club Campestre, home to the Museo Gastronómico Mexicano, with lake views, a pool and equestrian activities on the grounds."
+      "Exclusive aircraft: A private charter flight with a basket reserved for your group.",
+      "Premium ground transfer: Private round-trip transportation from your location in Mexico City.",
+      "Welcome at the Flight Port: A light buffet breakfast and pre-flight coffee break.",
+      "After-landing hospitality: A dedicated waiter, selected canapés, snacks and a traditional toast with French Champagne.",
+      "Flight certificate and coverage: An official flight certificate and aviation insurance.",
+      "Flight Media: High-resolution professional photography and video.",
+      "Culture and dining: Admission to the archaeological site and brunch at Club Campestre de Teotihuacán."
     ],
     "notIncluded": [
       "Guests beyond those covered by your quote."
     ],
     "recommendedExtras": [
-      "Flight media: professional photography and video.",
-      "VIP service: a dedicated waiter, French Champagne and canapés.",
-      "Special services and culture: celebration setups and a tour of the Cuevas del Inframundo."
+      "Horseback riding",
+      "Pool access",
+      "Gourmet tasting menu"
     ],
     "notes": [
-      "Your itinerary is tailored to your group size and selected add-ons. Contact our sales team for a personal quote.",
-      "Flight time and route are confirmed according to weather and operating conditions."
+      "Additional activities are available at an extra charge. Prices for each activity are available on site.",
+      "Flight time and route depend on weather and operating conditions."
     ],
     "itinerary": {
-      "title": "Your experience",
+      "title": "The experience",
       "steps": [
         {
           "time": "Pickup in Mexico City",
-          "title": "Private executive transfer",
-          "description": "Your bilingual guide meets you at the agreed pickup point."
+          "title": "Private transfer and dedicated concierge",
+          "description": "Your private round-trip Premium Ground Transfer begins at your home or accommodation. When you request a quote, confirm whether a bilingual guide will accompany your group from pickup."
         },
         {
           "time": "Before the flight",
-          "title": "Welcome coffee",
-          "description": "Enjoy a coffee break while the team prepares you for boarding."
+          "title": "Welcome at the Flight Port",
+          "description": "Enjoy a pre-flight coffee break and a light buffet breakfast while the crew prepares the balloon for takeoff under strict aviation protocols."
         },
         {
-          "time": "Early morning",
-          "title": "Private flight",
-          "description": "Fly over the Teotihuacán Valley in a compartmented Cameron Balloons basket."
+          "time": "In the air",
+          "title": "Private balloon flight",
+          "description": "Fly over the Teotihuacán Valley in the early morning in a compartmented Cameron Balloons basket reserved exclusively for your group."
         },
         {
-          "time": "On landing",
-          "title": "Toast and flight certificate",
-          "description": "Celebrate with a traditional toast and receive your flight certificate."
+          "time": "After landing",
+          "title": "Champagne toast, flight certificate and photography",
+          "description": "A dedicated waiter serves canapés and snacks with French Champagne for the traditional toast. You receive a personalized flight certificate and full coverage under our aviation insurance policy. The included Flight Media package captures your flight in professional photographs and video."
         },
         {
-          "time": "During your day",
-          "title": "Archaeological site",
-          "description": "Visit the Teotihuacán archaeological site with your bilingual guide."
-        },
-        {
-          "time": "Brunch and return",
-          "title": "Club Campestre",
-          "description": "Enjoy your reserved brunch before your private return transfer to Mexico City."
+          "time": "After the flight",
+          "title": "Archaeological visit and brunch",
+          "description": "Enjoy priority admission to the archaeological site, followed by an exclusive brunch at Club Campestre before your return to Mexico City."
         }
       ]
     },
     "includedTitle": "Included in your charter",
-    "extrasTitle": "Add-ons and personalization",
+    "extrasTitle": "Personalize your time on the ground",
     "notesTitle": "Your personalized premium experience"
   }
 }

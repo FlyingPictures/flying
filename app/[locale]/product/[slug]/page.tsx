@@ -15,7 +15,7 @@ import {
   ProductTranslation,
 } from "@/types/product";
 import { cloudinaryOgUrl } from "@/lib/cloudinary";
-import { IMAGES } from "@/lib/images";
+import { packageCovers } from "@/lib/package-photos";
 import { SITE_NAME, SITE_URL } from "@/lib/site-config";
 import { getProductName, isProductSlug } from "@/lib/commercial-config";
 
@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = getProductName(slug, locale);
   const description = data.description.paragraph;
   const url = `${SITE_URL}/${locale}/product/${slug}`;
-  const imageId = IMAGES.product.gallery[slug][0];
+  const imageId = packageCovers[slug];
   const ogImage = cloudinaryOgUrl(imageId);
 
   return {
@@ -127,7 +127,7 @@ export default async function Page({ params }: PageProps) {
       <ProductMain slug={slug} data={data} />
       <ProductItinerary slug={slug} data={data} />
       {data.details ? (
-        <PackageDetails details={data.details} name={getProductName(slug, locale)} />
+        <PackageDetails details={data.details} name={getProductName(slug, locale)} isCharter={slug === "charter"} />
       ) : null}
       <Reviews />
       <Meet />

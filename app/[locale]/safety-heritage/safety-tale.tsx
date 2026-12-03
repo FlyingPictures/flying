@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { CloudinaryImage } from '@/components/CloudinaryImage'
+import { CloudinaryPhoto } from '@/components/CloudinaryPhoto'
 import { IMAGES } from '@/lib/images'
 import { useTranslations } from 'next-intl'
 
@@ -23,6 +23,7 @@ function Arrow({ className = '' }: { className?: string }) {
 }
 
 export function SafetyTale() {
+  const gallery = useTranslations('product.gallery')
   const t = useTranslations('safety.tale')
   const messages = t.raw('cards') as Record<string, { flag: string; title: string; description: string }>
   const images = IMAGES.safety.tale.cards
@@ -67,7 +68,7 @@ export function SafetyTale() {
           {cards.map((card) => (
             <div key={card.id} className="shrink-0 w-[clamp(340px,25.35vw,365px)]">
               <div className="relative overflow-hidden rounded-(--radius) w-full h-110">
-                <CloudinaryImage publicId={card.image} alt={card.title} width={365} height={437} className="object-cover w-full h-full pointer-events-none" />
+                <CloudinaryPhoto publicId={card.image} alt={card.title} fill sizes="365px" className="object-cover w-full h-full pointer-events-none" />
                 <div className="absolute bottom-0 left-0 right-0 p-5 bg-linear-to-t from-black/80 to-transparent">
                   <div className="flex items-center gap-2 mb-1">
                     <Flag code={card.flag} />
@@ -81,9 +82,9 @@ export function SafetyTale() {
         </div>
       </div>
 
-      <div className="md:hidden flex justify-center pb-6 mt-auto">
+      <div className="flex justify-center pb-6 mt-auto">
         <div className="flex items-center justify-between h-18 bg-background rounded-full px-4 shadow-md" style={{ width: `${cards.length * 28 + 128 + 32}px` }}>
-          <button onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Anterior" className="w-16 h-12 rounded-full flex items-center justify-center transition-colors duration-300" style={{ backgroundColor: `oklch(0.2864 0.0496 218.94 / ${active === 0 ? 0.2 : active / (cards.length - 1)})` }}>
+          <button onClick={() => goTo(active - 1)} disabled={active === 0} aria-label={gallery('previous')} className="w-16 h-12 rounded-full flex items-center justify-center transition-colors duration-300" style={{ backgroundColor: `oklch(0.2864 0.0496 218.94 / ${active === 0 ? 0.2 : active / (cards.length - 1)})` }}>
             <Arrow />
           </button>
           <div className="flex gap-3" aria-hidden="true">
@@ -91,7 +92,7 @@ export function SafetyTale() {
               <span key={i} className={`block h-3 w-3 rounded-full transition-colors duration-300 ${i === active ? 'bg-secondary' : 'bg-secondary/20'}`} />
             ))}
           </div>
-          <button onClick={() => goTo(active + 1)} disabled={active === cards.length - 1} aria-label="Siguiente" className="w-16 h-12 rounded-full flex items-center justify-center transition-colors duration-300" style={{ backgroundColor: `oklch(0.2864 0.0496 218.94 / ${active === cards.length - 1 ? 0.2 : 1 - active / (cards.length - 1)})` }}>
+          <button onClick={() => goTo(active + 1)} disabled={active === cards.length - 1} aria-label={gallery('next')} className="w-16 h-12 rounded-full flex items-center justify-center transition-colors duration-300" style={{ backgroundColor: `oklch(0.2864 0.0496 218.94 / ${active === cards.length - 1 ? 0.2 : 1 - active / (cards.length - 1)})` }}>
             <Arrow className="rotate-180" />
           </button>
         </div>

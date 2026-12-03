@@ -49,7 +49,7 @@
       },
       "safety": {
         "title": "La seguridad, siempre primero.",
-        "description": "Nuestros pilotos cuentan con licencia. Algunos han volado en festivales y proyectos fuera de México. Cada vuelo incluye seguro para pasajeros y un brindis tradicional al aterrizar.",
+        "description": "En Flying Pictures México, cada operación refleja el estándar de una auténtica empresa de aviación. Contamos con una tripulación de élite conformada por pilotos certificados, donde la mitad de nuestro equipo de vuelo posee licenciamiento y trayectoria internacional en diversos escenarios del mundo. Esta visión global, respaldada y supervisada directamente por un Comandante de Aviación, garantiza que cada despegue, navegación y aterrizaje se rija bajo la disciplina meteorológica y los protocolos de seguridad de la aviación comercial.",
         "button": "Conoce nuestra flota"
       }
     }
@@ -64,8 +64,8 @@
         "description": "Volamos principalmente con aeronaves Cameron Balloons del Reino Unido, reconocidas como referente mundial en diseño y fabricación de globos aerostáticos. Su ingeniería ofrece desempeño, seguridad y calidad duradera: los mismos estándares que exigimos en cada vuelo."
       },
       {
-        "title": "La regla de un solo vuelo",
-        "description": "Al limitar nuestras salidas diarias, mantenemos un ritmo sereno y ofrecemos una experiencia más cuidada sobre el Valle de Teotihuacán y sus pirámides atemporales."
+        "title": "Operación Selectiva, Sin Saturación",
+        "description": "Operamos exclusivamente durante la ventana aerológica más estable de la mañana, limitando nuestra programación a una sola salida matutina. Esto nos permite concentrar toda nuestra logística, análisis meteorológico y supervisión en tierra en cada despegue, ofreciendo una experiencia serena, sin prisas y con espacio garantizado sobre el valle de Teotihuacán."
       },
       {
         "title": "Mente británica, corazón mexicano",
@@ -102,8 +102,8 @@
     "heading": "Inteligencia meteorológica: la seguridad nunca se deja al azar.",
     "description": "Cada decisión de vuelo se basa en datos meteorológicos en tiempo real, pronósticos especializados y una evaluación disciplinada del riesgo. En aviación, el entorno dicta la operación; nosotros respetamos sus límites para cuidar tu seguridad.",
     "safetyPromise": {
-      "title": "Nuestra promesa de seguridad",
-      "description": "Si las condiciones no son adecuadas, no volamos. Preferimos mantenerte en tierra antes que ponerte en riesgo en el aire.",
+      "title": "Nuestra Promesa de Seguridad",
+      "description": "En Flying Pictures México, cada despegue responde a criterios meteorológicos estrictos, nunca al azar. No volamos por compromiso; volamos bajo condiciones aerológicas comprobadas. Si las condiciones atmosféricas o de viento no cumplen con los márgenes óptimos de seguridad establecidos por nuestro Comandante de Aviación, mantenemos nuestra flota en tierra: en la aviación profesional, la seguridad nunca es negociable.",
       "cta": "Ver nuestros protocolos de seguridad"
     },
     "viewPromise": {

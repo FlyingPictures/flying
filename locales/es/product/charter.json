@@ -1,6 +1,6 @@
 {
   "hero": {
-    "subtitle": "A TU RITMO, TODO TU DÍA."
+    "subtitle": "Tu vuelo, tu día"
   },
   "rating": {
     "score": 4.8,
@@ -8,40 +8,35 @@
   },
   "description": {
     "title": "Un vuelo exclusivo sobre Teotihuacán",
-    "paragraph": "Ideal para grupos, familias o parejas que buscan privacidad y una experiencia con horarios flexibles. Viva un vuelo exclusivo en las primeras horas del día sobre el valle de Teotihuacán en nuestras canastillas compartimentadas Cameron Balloons, con traslado ejecutivo desde su punto de partida y un cierre gastronómico reservado."
+    "paragraph": "La máxima expresión de exclusividad, confort y rigor técnico en la aviación aerostática. El paquete FPM Private Charter está concebido para quienes exigen una experiencia sin concesiones: una jornada completamente privada desde su puerta en la Ciudad de México hasta el cielo, diseñada a la medida de celebraciones memorables, compromisos y viajes de alta distinción."
   },
   "itinerary": {
-    "title": "Tu experiencia",
+    "title": "La experiencia",
     "steps": [
       {
         "time": "Salida de CDMX",
-        "title": "Traslado ejecutivo privado",
-        "description": "Su guía bilingüe le recibe en el punto de partida acordado."
+        "title": "Traslado y concierge dedicado",
+        "description": "Su jornada inicia en la puerta de su residencia o alojamiento con nuestro Premium Ground Transfer redondo. Al solicitar su cotización, confirme si incluye un guía bilingüe que acompañe a su grupo desde el abordaje."
       },
       {
         "time": "Antes del vuelo",
-        "title": "Café de bienvenida",
-        "description": "Disfrute de un coffee break mientras el equipo le prepara para abordar."
+        "title": "Recepción en Flight Port",
+        "description": "A su arribo a nuestras instalaciones, disfrute de nuestro Pre-flight Coffee Break y un desayuno buffet ligero mientras la tripulación prepara la aeronave bajo estrictos protocolos aeronáuticos."
       },
       {
-        "time": "Primeras horas del día",
-        "title": "Vuelo privado",
-        "description": "Sobrevuele el valle de Teotihuacán en una canastilla compartimentada Cameron Balloons."
+        "time": "En el aire",
+        "title": "Vuelo en privado",
+        "description": "Vuelo en las primeras horas del día sobre el valle de Teotihuacán en canastilla compartimentada Cameron Balloons de uso 100 % exclusivo para su grupo."
       },
       {
         "time": "Al aterrizar",
-        "title": "Brindis y certificado",
-        "description": "Celebre con el brindis tradicional y reciba su certificado de vuelo."
+        "title": "Protocolo aeronáutico, hospitalidad en tierra y memoria",
+        "description": "Al aterrizar, dispondrá de servicio de mesero dedicado en tierra para acompañar nuestra selección de canapés, snacks y el Traditional Toast protocolario con Champagne francés, seguido de la entrega de su Flight Certificate personalizado y cobertura completa bajo póliza Aeronautical Insurance. La experiencia incluye el paquete completo de fotografía y video profesional (Flight Media) para documentar cada ángulo de su vuelo."
       },
       {
-        "time": "Según su itinerario",
-        "title": "Zona arqueológica",
-        "description": "Visite la zona arqueológica de Teotihuacán con su guía bilingüe."
-      },
-      {
-        "time": "Brunch y regreso",
-        "title": "Club Campestre",
-        "description": "Disfrute del brunch reservado antes del traslado privado de regreso a CDMX."
+        "time": "Después del vuelo",
+        "title": "Inmersión cultural y gastronómica",
+        "description": "Posterior al vuelo, el itinerario incluye acceso preferencial para recorrer la zona arqueológica y concluye con un Brunch exclusivo en Club Campestre previo al regreso a la Ciudad de México."
       }
     ]
   },
@@ -52,59 +47,58 @@
   },
   "details": {
     "included": [
-      "Private Charter & Protocolo: Vuelo exclusivo, Pre-flight Coffee Break, Traditional Toast, Flight Certificate y Aeronautical Insurance.",
-      "Premium Ground Transfer: Transporte privado redondo desde CDMX con guía bilingüe dedicado desde su pickup.",
-      "Cultura y Gastronomía: Acceso a la zona arqueológica y brunch en Club Campestre, sede del Museo Gastronómico Mexicano, con vistas al lago, alberca y actividades ecuestres."
+      "Aeronave Exclusiva: Navegación en modalidad Private Charter sin compartir canastilla.",
+      "Servicio Terrestre Premium: Ground Transfer privado redondo desde su ubicación en CDMX.",
+      "Recepción en Tierra: Desayuno buffet ligero y Pre-flight Coffee Break en nuestro Flight Port.",
+      "Hospitalidad en Tierra al Aterrizar: Servicio de mesero dedicado, canapés selectos, snacks y Traditional Toast con Champagne francés.",
+      "Protocolo y Cobertura: Flight Certificate oficial y Aeronautical Insurance.",
+      "Cobertura Audiovisual: Paquete Flight Media (fotografía y video profesional de alta resolución).",
+      "Cierre Gastronómico y Cultural: Acceso oficial a la zona arqueológica y Brunch en Club Campestre de Teotihuacán."
     ],
     "notIncluded": [
       "Pasajeros adicionales fuera de la cotización acordada."
     ],
     "recommendedExtras": [
-      "Flight Media: Fotografía y video profesional.",
-      "Servicio VIP: Mesero dedicado, Champagne francés y canapés.",
-      "Special Services & Cultura: Montajes para celebraciones y recorrido en Cuevas del Inframundo."
+      "Paseo a caballo",
+      "Acceso a la alberca",
+      "Menú degustación gourmet"
     ],
     "notes": [
-      "Cada itinerario se adapta al tamaño de su grupo y los add-ons elegidos. Cotice a la medida con nuestro agente de ventas.",
+      "Las actividades adicionales tienen costo extra. La lista de precios por actividad está disponible en sitio.",
       "El horario y la ruta del vuelo se confirman según las condiciones meteorológicas y operativas."
     ],
     "itinerary": {
-      "title": "Tu experiencia",
+      "title": "La experiencia",
       "steps": [
         {
           "time": "Salida de CDMX",
-          "title": "Traslado ejecutivo privado",
-          "description": "Su guía bilingüe le recibe en el punto de partida acordado."
+          "title": "Traslado y concierge dedicado",
+          "description": "Su jornada inicia en la puerta de su residencia o alojamiento con nuestro Premium Ground Transfer redondo. Al solicitar su cotización, confirme si incluye un guía bilingüe que acompañe a su grupo desde el abordaje."
         },
         {
           "time": "Antes del vuelo",
-          "title": "Café de bienvenida",
-          "description": "Disfrute de un coffee break mientras el equipo le prepara para abordar."
+          "title": "Recepción en Flight Port",
+          "description": "A su arribo a nuestras instalaciones, disfrute de nuestro Pre-flight Coffee Break y un desayuno buffet ligero mientras la tripulación prepara la aeronave bajo estrictos protocolos aeronáuticos."
         },
         {
-          "time": "Primeras horas del día",
-          "title": "Vuelo privado",
-          "description": "Sobrevuele el valle de Teotihuacán en una canastilla compartimentada Cameron Balloons."
+          "time": "En el aire",
+          "title": "Vuelo en privado",
+          "description": "Vuelo en las primeras horas del día sobre el valle de Teotihuacán en canastilla compartimentada Cameron Balloons de uso 100 % exclusivo para su grupo."
         },
         {
           "time": "Al aterrizar",
-          "title": "Brindis y certificado",
-          "description": "Celebre con el brindis tradicional y reciba su certificado de vuelo."
+          "title": "Protocolo aeronáutico, hospitalidad en tierra y memoria",
+          "description": "Al aterrizar, dispondrá de servicio de mesero dedicado en tierra para acompañar nuestra selección de canapés, snacks y el Traditional Toast protocolario con Champagne francés, seguido de la entrega de su Flight Certificate personalizado y cobertura completa bajo póliza Aeronautical Insurance. La experiencia incluye el paquete completo de fotografía y video profesional (Flight Media) para documentar cada ángulo de su vuelo."
         },
         {
-          "time": "Según su itinerario",
-          "title": "Zona arqueológica",
-          "description": "Visite la zona arqueológica de Teotihuacán con su guía bilingüe."
-        },
-        {
-          "time": "Brunch y regreso",
-          "title": "Club Campestre",
-          "description": "Disfrute del brunch reservado antes del traslado privado de regreso a CDMX."
+          "time": "Después del vuelo",
+          "title": "Inmersión cultural y gastronómica",
+          "description": "Posterior al vuelo, el itinerario incluye acceso preferencial para recorrer la zona arqueológica y concluye con un Brunch exclusivo en Club Campestre previo al regreso a la Ciudad de México."
         }
       ]
     },
-    "includedTitle": "Características incluidas",
-    "extrasTitle": "Add-ons y personalización",
+    "includedTitle": "Inclusiones del paquete",
+    "extrasTitle": "Personaliza tu jornada en tierra",
     "notesTitle": "Experiencia Premium Personalizada"
   }
 }

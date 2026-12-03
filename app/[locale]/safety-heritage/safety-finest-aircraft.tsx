@@ -2,11 +2,12 @@
 
 import { useRef, useState } from 'react'
 import { CameronBalloonsLogo } from "@/components/CameronBalloonsLogo";
-import { CloudinaryImage } from '@/components/CloudinaryImage'
+import { CloudinaryPhoto } from '@/components/CloudinaryPhoto'
 import { IMAGES } from '@/lib/images'
 import { useTranslations } from 'next-intl'
 
 export function SafetyFinest() {
+  const gallery = useTranslations('product.gallery')
   const t = useTranslations('safety.finest')
   const messages = t.raw('cards') as Record<string, { title: string; description: string }>
   const images = IMAGES.safety.finest.cards
@@ -82,8 +83,14 @@ export function SafetyFinest() {
         >
           {cards.map((card) => (
             <div key={card.id} className="shrink-0 w-[clamp(343px,85vw,615px)]">
-              <div className="overflow-hidden rounded-(--radius) w-full h-[clamp(297px,35vw,434px)]">
-                <CloudinaryImage publicId={card.image} alt={card.title} width={1200} height={800} className="object-cover w-full h-full pointer-events-none" />
+              <div className="relative overflow-hidden rounded-(--radius) w-full h-[clamp(297px,35vw,434px)]">
+                <CloudinaryPhoto
+                  publicId={card.image}
+                  alt={card.title}
+                  fill
+                  sizes="(max-width: 723px) 85vw, 615px"
+                  className={`pointer-events-none object-cover ${card.id === '3' ? 'object-[center_25%]' : ''}`}
+                />
               </div>
               <div className="mt-6">
                 <h3 className="text-card-title">{card.title}</h3>
@@ -94,9 +101,9 @@ export function SafetyFinest() {
         </div>
       </div>
 
-      <div className="md:hidden flex justify-center mt-12 pb-12">
+      <div className="flex justify-center mt-12 pb-12">
         <div className="flex items-center justify-between w-68 h-18 bg-background rounded-full px-4 shadow-md">
-          <button onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Anterior" className="w-16 h-12 rounded-full flex items-center justify-center transition-colors duration-300" style={{ backgroundColor: `oklch(0.2864 0.0496 218.94 / ${active === 0 ? 0.2 : active / (cards.length - 1)})` }} >
+          <button onClick={() => goTo(active - 1)} disabled={active === 0} aria-label={gallery('previous')} className="w-16 h-12 rounded-full flex items-center justify-center transition-colors duration-300" style={{ backgroundColor: `oklch(0.2864 0.0496 218.94 / ${active === 0 ? 0.2 : active / (cards.length - 1)})` }} >
             <Arrow />
           </button>
 
@@ -106,7 +113,7 @@ export function SafetyFinest() {
             ))}
           </div>
 
-          <button onClick={() => goTo(active + 1)} disabled={active === cards.length - 1} aria-label="Siguiente" className="w-16 h-12 rounded-full flex items-center justify-center transition-colors duration-300" style={{ backgroundColor: `oklch(0.2864 0.0496 218.94 / ${active === cards.length - 1 ? 0.2 : 1 - active / (cards.length - 1)})` }} >
+          <button onClick={() => goTo(active + 1)} disabled={active === cards.length - 1} aria-label={gallery('next')} className="w-16 h-12 rounded-full flex items-center justify-center transition-colors duration-300" style={{ backgroundColor: `oklch(0.2864 0.0496 218.94 / ${active === cards.length - 1 ? 0.2 : 1 - active / (cards.length - 1)})` }} >
             <Arrow className="rotate-180" />
           </button>
         </div>

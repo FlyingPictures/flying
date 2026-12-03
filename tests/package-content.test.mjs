@@ -19,7 +19,7 @@ for (const locale of ['es', 'en']) {
 
 test('Spanish base inclusions match every checked Excel service without duplicating champagne', () => {
   for (const pkg of matrix.packages) {
-    if (pkg.id === 'charter') continue; // The November charter brief supersedes the Excel inclusions.
+    if (pkg.id === 'charter') continue; // The December charter brief supersedes the Excel inclusions.
     const source = pkg.included.filter((item) => item.nameEs !== 'Champagne').map((item) => sourceWording[item.nameEs] ?? item.nameEs);
     source.push(pkg.mode === 'private' ? 'Vuelo privado' : 'Vuelo compartido');
     assert.deepEqual(new Set(documents.es[pkg.id].details.included.map(normalize)), new Set(source.map(normalize)), pkg.id);
@@ -48,10 +48,12 @@ test('Key commercial changes remain explicit in the package details', () => {
   assert.ok(documents.es.private.details.included.includes('Brindis tradicional con champagne'));
   for (const locale of ['es', 'en']) {
     const {included, recommendedExtras} = documents[locale].charter.details;
-    for (const term of [/video/i, /champagne/i, /canap/i, /cuevas/i]) {
-      assert.doesNotMatch(included.join(' '), term);
-      assert.match(recommendedExtras.join(' '), term);
+    for (const term of [/video/i, /champagne/i, /canap/i, /Club Campestre/]) {
+      assert.match(included.join(' '), term);
+      assert.doesNotMatch(recommendedExtras.join(' '), term);
     }
-    assert.match(included.join(' '), /Club Campestre/);
+    assert.match(recommendedExtras.join(' '), /caballo|horseback/i);
+    assert.match(recommendedExtras.join(' '), /alberca|pool/i);
+    assert.match(recommendedExtras.join(' '), /menú degustación|tasting menu/i);
   }
 });

@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils'
 import { ReservationLink } from "@/components/booking/reservation-link";
 import { Button } from '@/components/ui/button'
 import { IMAGES } from '@/lib/images'
+import { packageCovers } from '@/lib/package-photos'
 import { PRODUCT_PRICING, ProductSlug, getPriceDisplay, getProductName } from '@/lib/commercial-config'
 import { Link } from '@/i18n/routing'
 
@@ -28,13 +29,13 @@ type HomeFlight = {
 }
 
 const ALL_FLIGHTS: HomeFlight[] = [
-  { slug: 'transport', cat: 'shared', image: IMAGES.product.gallery.transport[0], imageClassName: 'object-[center_48%]', featured: true },
-  { slug: 'classic', cat: 'shared', image: IMAGES.product.gallery.classic[0], imageClassName: 'object-[center_42%]' },
-  { slug: 'journey', cat: 'shared', image: IMAGES.product.gallery.journey[0], imageClassName: 'object-[center_45%]' },
-  { slug: 'celebration', cat: 'private', image: IMAGES.product.gallery.celebration[0], imageClassName: 'object-[center_60%]' },
-  { slug: 'private', cat: 'private', image: IMAGES.product.gallery.private[0] },
-  { slug: 'charter', cat: 'vip', image: IMAGES.product.gallery.charter[0] },
-  { slug: 'vip', cat: 'vip', image: IMAGES.product.gallery.vip[0], imageClassName: 'object-[center_46%]', featured: true },
+  { slug: 'transport', cat: 'shared', image: packageCovers.transport, imageClassName: 'object-[center_48%]', featured: true },
+  { slug: 'classic', cat: 'shared', image: packageCovers.classic, imageClassName: 'object-[center_42%]' },
+  { slug: 'journey', cat: 'shared', image: packageCovers.journey, imageClassName: 'object-[center_45%]' },
+  { slug: 'celebration', cat: 'private', image: packageCovers.celebration, imageClassName: 'object-[center_60%]' },
+  { slug: 'private', cat: 'private', image: packageCovers.private },
+  { slug: 'charter', cat: 'vip', image: packageCovers.charter },
+  { slug: 'vip', cat: 'vip', image: packageCovers.vip, imageClassName: 'object-[center_46%]', featured: true },
 ]
 
 const getClosestCardIndex = (container: HTMLElement): number => {
@@ -424,7 +425,7 @@ export function FlightExperienceSection() {
             </div>
           </article>
 
-          <article className="relative w-full max-w-152 h-126 lg:h-[clamp(503px,55vw,797px)] flex flex-col overflow-hidden rounded-(--radius)">
+          <article className="relative flex w-full max-w-152 min-h-126 flex-col justify-end overflow-hidden rounded-(--radius) pt-36 lg:min-h-[clamp(503px,55vw,797px)]">
             <CloudinaryImage
               publicId={IMAGES.home.flightExperience.bottomCards.safety}
               alt={t('cards.safety.title')}
@@ -433,8 +434,7 @@ export function FlightExperienceSection() {
               sizes="(max-width: 768px) 100vw, 608px"
               className="object-cover object-top"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-accent-foreground/70 via-black/40 to-transparent" />
-            <div className="relative z-10 w-full h-74 lg:h-[clamp(296px,22vw,353px)] mt-auto p-[clamp(16px,4vw,24px)] lg:p-[clamp(24px,2.7vw,40px)] flex flex-col justify-between">
+            <div className="relative z-10 flex w-full flex-col items-start gap-5 bg-linear-to-t from-black/90 via-black/80 to-transparent p-[clamp(16px,4vw,40px)] pt-20">
               <h3 className="text-card-title text-background">{t('cards.safety.title')}</h3>
               <p className="text-card-body text-background/90">{t('cards.safety.description')}</p>
               <Button variant="outline" size="sm" className="w-fit" asChild>

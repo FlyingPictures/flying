@@ -1,3 +1,5 @@
+import { ENRIQUE_PHOTOS } from "./enrique-photos";
+
 export const IMAGES = {
   home: {
     hero: {
@@ -97,7 +99,12 @@ export const IMAGES = {
     hero: { background: "Rectangle_33_1_ltf6qb" },
     legacy: { background: "Rectangle_36_1_jk4r63" },
     finest: {
-      cards: ["Rectangle_123_1_x3ehkj", "Rectangle_123_1_x3ehkj", "Rectangle_123_1_x3ehkj", "Rectangle_123_1_x3ehkj"],
+      cards: [
+        ENRIQUE_PHOTOS.maintenanceDetail,
+        "Rectangle_123_1_x3ehkj",
+        ENRIQUE_PHOTOS.durability,
+        ENRIQUE_PHOTOS.maintenance,
+      ],
     },
     mastery: { background: "pilotos1_cg67fi.webp" },
     safety: { background: "Rectangle_40_lkwnum" },
@@ -107,7 +114,7 @@ export const IMAGES = {
         "Rectangle_41_5_1_q9jkki",
         "Rectangle_41_6_qcbkkl",
         "Rectangle_41_4_p6etxl",
-        "Rectangle_41_5_1_q9jkki"
+        ENRIQUE_PHOTOS.today
       ],
     },
   },

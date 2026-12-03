@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
+import { CloudinaryPhoto } from "@/components/CloudinaryPhoto";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { cloudinaryUrl } from "@/lib/cloudinary";
-import { IMAGES } from "@/lib/images";
+import { getItineraryPhoto } from "@/lib/package-photos";
 import type { ProductTranslation } from "@/types/product";
 import type { ProductSlug } from "@/lib/commercial-config";
 
 const SUMMARY_STEP_COUNT = 5;
-const FALLBACK_IMAGES = IMAGES.product.gallery.itinerary;
 
 type Props = {
   slug: ProductSlug;
@@ -33,10 +31,6 @@ export default function ProductItinerary({ slug, data }: Props) {
   const [progressHeight, setProgressHeight] = useState(0);
   const timelineRef = useRef<HTMLDivElement>(null);
   const itinerary = data.details?.itinerary ?? data.itinerary;
-  const productImages = [
-    ...(IMAGES.product.gallery[slug as keyof typeof IMAGES.product.gallery] ?? []),
-  ];
-  const images = productImages.length > 0 ? productImages : FALLBACK_IMAGES;
   const summaryIndexes = useMemo(
     () => getSummaryIndexes(itinerary.steps.length),
     [itinerary.steps.length]
@@ -102,35 +96,38 @@ export default function ProductItinerary({ slug, data }: Props) {
             className="absolute left-6 top-6 w-0.5 -translate-x-1/2 rounded-full bg-primary md:left-8 md:top-8"
             style={{ height: progressHeight }}
           />
-          {visibleSteps.map(({ step, index }) => (
-            <article
-              key={`${step.title}-${index}`}
-              className="relative z-10 grid grid-cols-[3rem_1fr] items-start gap-4 md:grid-cols-[4rem_1fr] md:gap-5"
-            >
-              <div className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-background ring-4 ring-background md:size-16">
-                <Image
-                  src={cloudinaryUrl(images[index % images.length] ?? FALLBACK_IMAGES[0])}
-                  alt=""
-                  fill
-                  className="object-cover"
-                  unoptimized
-                />
-              </div>
-              <div className="min-w-0">
-                {step.time && (
-                  <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-primary-foreground/70">
-                    {step.time}
+          {visibleSteps.map(({ step, index }) => {
+            const photo = getItineraryPhoto(slug, index);
+            return (
+              <article
+                key={`${step.title}-${index}`}
+                className="relative z-10 grid grid-cols-[3rem_1fr] items-start gap-4 md:grid-cols-[4rem_1fr] md:gap-5"
+              >
+                <div className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-background ring-4 ring-background md:size-16">
+                  {photo ? (
+                    <CloudinaryPhoto publicId={photo} alt="" fill aspectRatio="1:1" sizes="(min-width: 768px) 64px, 48px" className="object-cover" />
+                  ) : (
+                    <span aria-hidden="true" className="grid size-full place-items-center rounded-xl border border-secondary/15 bg-secondary/5 text-sm font-bold text-secondary/65">
+                      {index + 1}
+                    </span>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  {step.time && (
+                    <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-primary-foreground/70">
+                      {step.time}
+                    </p>
+                  )}
+                  <h4 className="mt-1 text-base font-bold normal-case leading-snug text-secondary md:text-lg">
+                    {step.title}
+                  </h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-secondary/75 md:text-[0.9375rem]">
+                    {step.description}
                   </p>
-                )}
-                <h4 className="mt-1 text-base font-bold normal-case leading-snug text-secondary md:text-lg">
-                  {step.title}
-                </h4>
-                <p className="mt-1.5 text-sm leading-relaxed text-secondary/75 md:text-[0.9375rem]">
-                  {step.description}
-                </p>
-              </div>
-            </article>
-          ))}
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         {canExpand && (

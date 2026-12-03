@@ -71,25 +71,25 @@
       }
     },
     "safety": {
-      "subtitle": "PROTOCOLOS DE SEGURIDAD Y TORRE DE CONTROL",
+      "subtitle": "PROTOCOLOS DE SEGURIDAD Y MANDO AERONÁUTICO",
       "title": "El muro invisible de la seguridad.",
-      "description": "¿Cómo se construye un historial de seguridad de más de 30 años? Diciendo \"no\" cuando otros dicen \"tal vez\".",
+      "description": "¿Cómo se construye un historial de más de 45 años en la aviación aerostática?\nDiciendo «no» cuando otros dicen «tal vez».",
       "cards": {
         "1": {
-          "title": "La regla de la \"bandera roja\"",
-          "description": "Si las condiciones no son adecuadas, nos quedamos en tierra. Preferimos reagendar o reembolsar antes que comprometer la seguridad de un pasajero."
+          "title": "La regla de la «bandera roja»",
+          "description": "Si las condiciones atmosféricas o de viento no son óptimas, permanecemos en tierra. Reprogramamos tu vuelo sin costo adicional antes que comprometer la seguridad de un solo pasajero."
         },
         "2": {
-          "title": "Inspecciones diarias",
-          "description": "Cada componente, desde los quemadores hasta los mosquetones, se somete a una rigurosa revisión antes de cada inflado."
+          "title": "Inspecciones pre-vuelo",
+          "description": "Cada componente de nuestras aeronaves Cameron Balloons, desde los quemadores hasta los mosquetones, pasa por una rigurosa lista de verificación técnica antes de cada inflado."
         },
         "3": {
-          "title": "Torre de control privada",
-          "description": "Somos la única compañía del valle que opera su propia estación interna de monitoreo meteorológico. Revisamos la velocidad y dirección del viento en tiempo real."
+          "title": "Inteligencia meteorológica y mando",
+          "description": "Evaluamos detalladamente la dirección, velocidad del viento y estabilidad atmosférica antes de cada vuelo, con el respaldo y supervisión directa de nuestro Comandante de Aviación."
         },
         "4": {
-          "title": "Solvencia verificada",
-          "description": "Operamos con un seguro de responsabilidad civil integral que excede los requisitos legales."
+          "title": "Cobertura aeronáutica integral",
+          "description": "Cada operación y pasajero a bordo cuenta con pólizas de seguro aeronáutico y responsabilidad civil que superan las exigencias regulatorias del sector."
         }
       }
     },

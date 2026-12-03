@@ -1,3 +1,5 @@
+import { ENRIQUE_PHOTOS } from "./enrique-photos";
+
 export type FleetBalloon = {
   name: string;
   publicId: string | null;
@@ -12,10 +14,10 @@ export const SAFETY_FLEET: readonly FleetBalloon[] = [
   { name: "Turquesa", publicId: "turquesa_azu4dw.webp" },
   { name: "Candy", publicId: "candy_aaayef.webp" },
   { name: "Harris", publicId: "harris_e83z0q.webp" },
-  { name: "Mercurio", publicId: null },
+  { name: "Mercurio", publicId: ENRIQUE_PHOTOS.mercurio },
   { name: "Acuario", publicId: "Acuario_skovv0.webp" },
   { name: "Jambo", publicId: "Jambo_jufmzu.webp" },
-  { name: "Cóndor", publicId: null },
-  { name: "Rubicón", publicId: null },
-  { name: "Rumaya", publicId: null },
+  { name: "Cóndor", publicId: ENRIQUE_PHOTOS.condor },
+  { name: "Rubicón", publicId: ENRIQUE_PHOTOS.rubicon },
+  { name: "Rumaya", publicId: ENRIQUE_PHOTOS.rumaya },
 ];

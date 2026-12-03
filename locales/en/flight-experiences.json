@@ -29,7 +29,7 @@
       "recommended": "Our recommendation",
       "firstVisit": "First time in Teotihuacán?",
       "recommendedTitle": "Flight + transport + archaeological site",
-      "recommendedImageAlt": "Traveler enjoying the Teotihuacán archaeological site",
+      "recommendedImageAlt": "The pyramids of Teotihuacán seen from the air",
       "recommendedDescription": "Flight, round-trip transportation, and archaeological site access in one experience coordinated from start to finish.",
       "viewRecommended": "View complete experience"
     },
@@ -51,8 +51,8 @@
         "celebration": "Celebrations",
         "privateVip": "Private & VIP"
       },
-      "charterTagline": "YOUR DAY, AT YOUR OWN PACE.",
-      "charterExtras": "Personalize your flight with photography and video, VIP service, a celebration setup or a tour of the Cuevas del Inframundo.",
+      "charterTagline": "Your flight, your day",
+      "charterExtras": "Add horseback riding, pool access or a gourmet tasting menu for an additional charge.",
       "categories": {
         "complete": "Complete experience",
         "shared": "Shared flight",
@@ -76,7 +76,7 @@
         "celebration": "Ideal for birthdays, anniversaries and special occasions on a private flight.",
         "journey": "Ideal for travelers seeking a flight, guided visit and local traditions.",
         "private": "Ideal for travelers seeking a private flight with breakfast and champagne.",
-        "charter": "Ideal for groups, families or couples who want privacy and a flexible itinerary."
+        "charter": "Ideal for celebrations, engagements and groups who want a fully private day."
       },
       "descriptions": {
         "classic": "Share a balloon flight over the Teotihuacán Valley. The experience includes a coffee break, flight insurance, a sparkling wine toast and a certificate. Breakfast and transport are not included.",
@@ -85,7 +85,7 @@
         "celebration": "A private hot air balloon flight for birthdays, anniversaries or special occasions. Celebrate with a full breakfast, a bouquet, and cake and/or a rendition of “Las Mañanitas,” along with our full ground hospitality service and a traditional toast. The package price covers 2 guests. Personalized banners, photography and additional guests are quoted separately.",
         "journey": "Discover local culture and take to the skies on an experience for 2 passengers. It includes a shared hot air balloon flight and shared round-trip transport, a full breakfast, admission to the archaeological site with a bilingual guide, a crafts workshop with a tasting of traditional drinks, and a souvenir traveler kit, along with our hospitality service and a traditional toast. The package price covers 2 guests. Contact us to add passengers if you’re traveling with a larger group.",
         "private": "Experience the Teotihuacán Valley on a private hot air balloon flight exclusively for 2 guests. The flight is reserved for you and comes with a traditional champagne toast, a full breakfast and our full ground hospitality service. The package price covers 2 passengers. Transport, photography, guided visits on the ground and additional guests are quoted separately.",
-        "charter": "Ideal for groups, families or couples who want privacy and a flexible itinerary. Fly privately over the Teotihuacán Valley in the early morning in a compartmented Cameron Balloons basket. Executive transport from your pickup point and a reserved brunch complete the day."
+        "charter": "FPM Private Charter brings together the privacy, comfort and technical precision of a private balloon flight. Your day begins at your door in Mexico City and takes you into the sky over Teotihuacán, with an itinerary tailored to milestone celebrations, engagements and special trips."
       },
       "includes": {
         "classic": "Shared flight, coffee break, sparkling wine toast",
@@ -94,7 +94,7 @@
         "celebration": "Private flight, full breakfast and flowers, cake and/or birthday song",
         "journey": "Shared flight and transport, archaeological site with bilingual guide, workshop and traveler kit",
         "private": "Private flight, champagne toast, full breakfast",
-        "charter": "Exclusive flight in a Cameron Balloons basket, private round-trip transport from Mexico City with a bilingual guide, archaeological site admission and brunch at Club Campestre"
+        "charter": "Exclusive flight and private round-trip transport from Mexico City, French Champagne toast and professional photo and video coverage, archaeological site admission and brunch at Club Campestre"
       }
     }
   }

@@ -8,14 +8,13 @@ import { CloudinaryPhoto } from "@/components/CloudinaryPhoto";
 import { ReservationLink } from "@/components/booking/reservation-link";
 import { WhatsAppMenu, ContactMenuLabel } from "@/components/booking/whatsapp-menu";
 import { Button } from "@/components/ui/button";
-import { IMAGES } from "@/lib/images";
-import { galleryCaptions } from "@/lib/gallery-captions";
+import { getPackageGallery } from "@/lib/package-photos";
 import { BOOKING_URLS, getInquiryMessage, getPriceDisplay, getProductName, PRODUCT_PRICING, type ProductSlug } from "@/lib/commercial-config";
 
 const control = "grid size-11 shrink-0 place-items-center rounded-full border border-current/20 transition-colors hover:bg-current/10 focus-visible:ring-2 focus-visible:ring-primary";
 
 export function ProductGallery({ slug, subtitle }: { slug: ProductSlug; subtitle: string }) {
-  const images = IMAGES.product.gallery[slug];
+  const images = getPackageGallery(slug);
   const locale = useLocale() === "es" ? "es" : "en";
   const t = useTranslations("product.gallery");
   const [index, setIndex] = useState(0);
@@ -24,7 +23,7 @@ export function ProductGallery({ slug, subtitle }: { slug: ProductSlug; subtitle
   const opener = useRef<HTMLButtonElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const photo = images[index];
-  const caption = galleryCaptions[photo][locale];
+  const caption = photo.caption[locale];
   const name = getProductName(slug, locale);
   const price = getPriceDisplay(PRODUCT_PRICING[slug], locale);
   const position = t("position", { current: index + 1, total: images.length });
@@ -79,16 +78,16 @@ export function ProductGallery({ slug, subtitle }: { slug: ProductSlug; subtitle
     <Dialog.Root open={expanded} onOpenChange={setExpanded}>
       <section aria-label={t("title")} className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
         <div className="grid aspect-square max-h-[40rem] grid-cols-2 grid-rows-2 gap-1 overflow-hidden rounded-(--radius) sm:aspect-[6/5]">
-          {images.slice(0, 4).map((id, i) => (
-            <Dialog.Trigger asChild key={id}>
+          {images.slice(0, 4).map(({ publicId, caption }, i) => (
+            <Dialog.Trigger asChild key={publicId}>
               <button type="button"
                 onClick={event => {
                   opener.current = event.currentTarget;
                   setIndex(i);
                 }}
                 className="group relative overflow-hidden rounded-sm bg-secondary/10 focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-offset-[-4px] focus-visible:outline-primary">
-                <span className="sr-only">{t("thumbnail", { number: i + 1, caption: galleryCaptions[id][locale] })}</span>
-                <CloudinaryPhoto publicId={id} alt="" fill priority={i === 0}
+                <span className="sr-only">{t("thumbnail", { number: i + 1, caption: caption[locale] })}</span>
+                <CloudinaryPhoto publicId={publicId} alt="" fill priority={i === 0}
                   sizes="(min-width: 1550px) 410px, (min-width: 1024px) 27vw, 48vw"
                   className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]" />
                 {i === 3 && <span className="absolute right-2 bottom-2 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-2 text-xs font-bold text-secondary shadow sm:right-3 sm:bottom-3">
@@ -109,7 +108,7 @@ export function ProductGallery({ slug, subtitle }: { slug: ProductSlug; subtitle
             <Dialog.Close className={control} aria-label={t("close")}><X size={22} /></Dialog.Close>
           </div>
           <div {...gestures} className="relative min-h-24 flex-1 touch-pan-y">
-            <CloudinaryPhoto publicId={photo} alt={caption} fill priority sizes="100vw" className="object-contain" />
+            <CloudinaryPhoto publicId={photo.publicId} alt={caption} fill priority sizes="100vw" className="object-contain" />
           </div>
           <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-8">
             <div aria-live="polite" aria-atomic="true">
@@ -119,11 +118,11 @@ export function ProductGallery({ slug, subtitle }: { slug: ProductSlug; subtitle
             {controls()}
           </div>
           <div ref={strip} className="relative mx-auto flex w-full max-w-6xl shrink-0 gap-2 overflow-x-auto overscroll-x-contain px-4 pb-2 sm:px-8 [@media(max-height:540px)]:hidden">
-            {images.map((id, i) => (
-              <button type="button" key={id} onClick={() => setIndex(i)} aria-pressed={index === i}
-                aria-label={t("thumbnail", { number: i + 1, caption: galleryCaptions[id][locale] })}
+            {images.map(({ publicId, caption }, i) => (
+              <button type="button" key={publicId} onClick={() => setIndex(i)} aria-pressed={index === i}
+                aria-label={t("thumbnail", { number: i + 1, caption: caption[locale] })}
                 className="relative h-12 w-[4.5rem] shrink-0 overflow-hidden rounded-lg border-2 border-transparent opacity-65 hover:opacity-100 focus-visible:outline-offset-[-3px] aria-pressed:border-white aria-pressed:opacity-100 sm:h-14 sm:w-20">
-                <CloudinaryPhoto publicId={id} alt="" fill aspectRatio="3:2" sizes="80px" className="object-cover" />
+                <CloudinaryPhoto publicId={publicId} alt="" fill aspectRatio="3:2" sizes="80px" className="object-cover" />
               </button>
             ))}
           </div>

@@ -6,9 +6,10 @@ import type { PackageDetails as PackageDetailsData } from "@/types/product";
 type Props = {
   details: PackageDetailsData;
   name: string;
+  isCharter: boolean;
 };
 
-export default async function PackageDetails({ details, name }: Props) {
+export default async function PackageDetails({ details, name, isCharter }: Props) {
   const t = await getTranslations("product");
 
   return (
@@ -26,19 +27,20 @@ export default async function PackageDetails({ details, name }: Props) {
             title={details.includedTitle ?? t("included.title")}
             items={details.included}
             icon="included"
-            className="lg:col-span-6"
+            className={isCharter ? "lg:col-span-12" : "lg:col-span-6"}
           />
           <DetailCard
             title={t("notIncluded.title")}
             items={details.notIncluded}
             icon="excluded"
-            className="lg:col-span-6"
+            className={isCharter ? "lg:col-span-4" : "lg:col-span-6"}
+            listClassName={isCharter ? "" : undefined}
           />
           <DetailCard
             title={details.extrasTitle ?? t("recommended.title")}
             items={details.recommendedExtras}
             icon="extra"
-            className="border-primary/25 bg-primary/8 lg:col-span-12"
+            className={`border-primary/25 bg-primary/8 ${isCharter ? "lg:col-span-8" : "lg:col-span-12"}`}
             listClassName="sm:grid-cols-2 lg:grid-cols-3"
           />
         </div>

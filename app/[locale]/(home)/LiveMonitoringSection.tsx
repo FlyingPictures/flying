@@ -9,9 +9,9 @@ type CardProps = Record<'publicId' | 'alt' | 'sizes' | 'title' | 'description' |
 }
 
 const Card = ({ publicId, alt, sizes, wrapper = '', inner = '', title, description, cta, href }: CardProps) => (
-  <article className={`relative flex flex-col justify-end overflow-hidden px-6 md:px-7 lg:px-8 py-8 lg:py-10 h-111 rounded-(--radius) ${wrapper}`}>
+  <article className={`relative flex min-h-111 flex-col justify-end overflow-hidden rounded-(--radius) pt-24 ${wrapper}`}>
     <CloudinaryImage publicId={publicId} alt={alt} fill sizes={sizes} className="absolute inset-0 object-cover" priority />
-    <div className={`relative h-3/5 flex flex-col justify-between ${inner}`}>
+    <div className={`relative flex flex-col items-start gap-5 px-6 py-8 md:px-7 lg:px-8 lg:pb-10 ${inner}`}>
       <h3 className="text-card-title">{title}</h3>
       <p>{description}</p>
       <Link href={href} className="text-card-link">{cta}</Link>
@@ -28,7 +28,7 @@ export async function LiveMonitoringSection() {
       alt: t('safetyPromise.title'),
       sizes: "(max-width: 768px) 100vw, 365px",
       wrapper: "w-full",
-      inner: "text-background",
+      inner: "bg-linear-to-t from-black/85 via-black/70 to-transparent pt-16 text-background",
       title: t('safetyPromise.title'),
       description: t('safetyPromise.description'),
       cta: t('safetyPromise.cta'),

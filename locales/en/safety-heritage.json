@@ -72,25 +72,25 @@
             }
         },
         "safety": {
-            "subtitle": "SAFETY PROTOCOLS & CONTROL TOWER",
+            "subtitle": "SAFETY PROTOCOLS AND FLIGHT COMMAND",
             "title": "The Invisible Wall of Safety.",
-            "description": "How do we achieve a safety record that spans 30 years? By\n saying \"No\" when others say \"Maybe.\"",
+            "description": "How do you build a record spanning more than 45 years in ballooning?\nBy saying “no” when others say “maybe.”",
             "cards": {
                 "1": {
-                    "title": "The \"Red Flag\" Rule",
-                    "description": "Every component, from burners to carabiners, undergoes a rigorous check before each inflation."
+                    "title": "The Red Flag Rule",
+                    "description": "If the wind or atmospheric conditions are unsuitable, we stay on the ground. We will reschedule your flight at no extra cost before we put a single passenger at risk."
                 },
                 "2": {
-                    "title": "Daily Inspections",
-                    "description": "If conditions are marginal, we stay grounded. We prefer to refund a ticket than risk a passenger."
+                    "title": "Pre-flight Inspections",
+                    "description": "Before every inflation, our crew uses a technical checklist to inspect each component of our Cameron balloons, from the burners to the carabiners."
                 },
                 "3": {
-                    "title": "Private Control Tower",
-                    "description": "We are the only company in the valley operating its own internal weather monitoring station. We track wind velocity and direction in real-time."
+                    "title": "Weather Assessment and Flight Command",
+                    "description": "Before each flight, we assess wind speed, wind direction and atmospheric stability under the direct supervision of our aviation commander."
                 },
                 "4": {
-                    "title": "Verified Solvency",
-                    "description": "We operate with comprehensive liability insurance that exceeds legal requirements."
+                    "title": "Comprehensive Aviation Insurance",
+                    "description": "Aviation and liability insurance covers every flight and everyone on board. Our coverage exceeds the regulatory requirements for our sector."
                 }
              }
         },
