@@ -69,9 +69,6 @@ export default async function CancellationPage({ params }: Props) {
         <section>
           <h2 className="text-2xl font-bold tracking-tight mb-4">{tp("weatherTitle")}</h2>
           <p>{tp("weatherIntro")}</p>
-          <ul className="list-disc pl-6 space-y-3 mt-4">
-            {(["weatherRefund", "weatherReschedule", "weatherCredit"] as const).map(k => <li key={k}>{tp(k)}</li>)}
-          </ul>
           <p className="italic mt-4">{tp("weatherNote")}</p>
         </section>
 

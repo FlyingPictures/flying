@@ -15,8 +15,8 @@
       "title": "Your Gateway \n to the Valley.",
       "description": "Located in the heart of the Teotihuacán Valley, our private launch site is easily accessible from Mexico City and surrounding areas. Precision in your arrival ensures excellence in your flight.",
       "shuttle": {
-        "cardTitle": "The Stress-Free Choice",
-        "cardBody": "If you booked a package with transport, our van picks you up directly from your hotel or Airbnb in designated zones (Reforma, Polanco, Centro, Roma/Condesa).",
+        "cardTitle": "Private Transfers from Mexico City",
+        "cardBody": "If your package or add-on includes private round-trip transport, we pick you up at your hotel or accommodation in Reforma, Polanco, Centro Histórico or Roma/Condesa and return you to the same address at the end of the day. For addresses outside these areas, our sales team can check availability and rates.",
         "pickupTime": "Pick-up Time: 04:30 AM and 05:00 AM",
         "pickupNote": "Times are confirmed at pickup before your flight.",
         "perks": "The Perks: AC, seatbelts, and a nap on the way back.",
@@ -34,10 +34,9 @@
     "weatherPolicy": {
       "label": "WEATHER POLICY",
       "title": "Operational Integrity:\n Our Flight Guarantee.",
-      "description": "We maintain rigorous safety protocols. If meteorological conditions do not meet our standards, we simply do not fly. Our commitment is to your safety above all else.\n\nShould a flight be cancelled due to weather, we offer seamless rescheduling or a full refund. We prioritise your peace of mind as much as your protection.",
+      "description": "Our crew assesses the wind and the stability of the air before takeoff. If we have to cancel for safety, we will help you choose a new flight date at no extra cost.",
       "companyCancellation": {
-        "title": "If We Cancel (Bad Weather):",
-        "description": "If the pilot cancels because of unsafe weather, you may choose a full 100% refund, complimentary rescheduling, or credit valid for 12 months."
+        "title": "If We Cancel Because of Bad Weather"
       },
       "customerCancellation": {
         "title": "Cancellations requested by the customer",
@@ -71,7 +70,7 @@
         },
         "luggage": {
           "title": "Luggage",
-          "description": "Please bring only small backpacks. Large suitcases can be stored securely at our reception, but they cannot fly in the basket due to weight and space."
+          "description": "Bring only a small backpack or personal bag. Weight and space limits in the basket mean large suitcases are not permitted."
         }
       }
     },
@@ -113,7 +112,7 @@
         },
         "breakfast": {
           "question": "What is the breakfast like?",
-          "answer": "Essential does not include breakfast. Transport + Pyramids, Celebration, Traveler and Private Balloon Experience include a full breakfast; Premium - VIP includes brunch; Charter includes a pre-flight coffee break and brunch at Club Campestre. Discuss any dietary restrictions."
+          "answer": "Essential does not include breakfast. Transport + Pyramids, Celebration, Traveler and Private Balloon include a full breakfast. Premium - VIP includes brunch. Charter includes a coffee break and light breakfast buffet before the flight, followed by brunch at Club Campestre. Please tell us about any dietary requirements."
         }
       }
     }

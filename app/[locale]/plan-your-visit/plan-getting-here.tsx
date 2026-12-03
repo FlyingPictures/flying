@@ -26,14 +26,14 @@ export async function PlanGettingHere() {
                 fill
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-black/20" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/15 to-transparent" />
               <div className="relative z-10 p-6 sm:p-8 text-white">
                 <h3 className="text-card-title mb-2">{t("shuttle.cardTitle")}</h3>
-                <p>{t("shuttle.cardBody")}</p>
               </div>
             </div>
 
             <div className="p-6 sm:p-8 space-y-3 text-sm text-gray-600">
+              <p className="text-secondary">{t("shuttle.cardBody")}</p>
               <div className="flex gap-2">
                 <svg className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />

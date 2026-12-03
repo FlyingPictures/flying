@@ -15,8 +15,8 @@
       "title": "Tu puerta de entrada \n al Valle.",
       "description": "Nuestro sitio privado de despegue se encuentra en el corazón del Valle de Teotihuacán y es fácilmente accesible desde la Ciudad de México y sus alrededores. Llegar a tiempo es el primer paso para que toda la experiencia fluya como debe.",
       "shuttle": {
-        "cardTitle": "La opción sin estrés",
-        "cardBody": "Si reservaste un paquete con transporte, nuestra camioneta te recoge directamente en tu hotel o Airbnb en zonas designadas (Reforma, Polanco, Centro, Roma/Condesa).",
+        "cardTitle": "Traslados Coordinados desde CDMX",
+        "cardBody": "Si contrataste un paquete o complemento con transporte redondo privado, nuestra unidad te recoge directamente en tu hotel o alojamiento dentro de nuestras zonas céntricas designadas en la Ciudad de México (Reforma, Polanco, Centro Histórico y Roma/Condesa), con retorno al mismo punto al concluir la jornada. (Para ubicaciones fuera de este perímetro, consulta disponibilidad y tarifas con nuestro equipo de ventas).",
         "pickupTime": "Horarios para pasar por ti: 4:30 a.m. y 5:00 a.m.",
         "pickupNote": "Confirmados en tu pickup antes de tu vuelo.",
         "perks": "Ventajas: aire acondicionado, cinturones de seguridad y la oportunidad de dormir una siesta de regreso.",
@@ -34,10 +34,9 @@
     "weatherPolicy": {
       "label": "POLÍTICA METEOROLÓGICA",
       "title": "Integridad operativa:\nnuestra garantía ante el clima.",
-      "description": "Mantenemos protocolos de seguridad rigurosos. Si las condiciones meteorológicas no cumplen con nuestros estándares, simplemente no volamos. Tu seguridad está por encima de todo.\n\nSi un vuelo se cancela por mal clima, puedes cambiar de fecha sin costo o solicitar un reembolso completo. Cuidamos tu tranquilidad tanto como tu seguridad.",
+      "description": "La tripulación evalúa el viento y la estabilidad del aire antes del despegue. Si debemos suspender el vuelo por seguridad, te ayudaremos a elegir una nueva fecha sin costo adicional.",
       "companyCancellation": {
-        "title": "Si cancelamos por mal clima:",
-        "description": "Si el piloto cancela por clima inseguro, puedes elegir un reembolso del 100%, una reprogramación gratuita o un crédito válido por 12 meses."
+        "title": "Si cancelamos por mal clima:"
       },
       "customerCancellation": {
         "title": "Cancelaciones por parte del cliente",
@@ -71,7 +70,7 @@
         },
         "luggage": {
           "title": "Equipaje",
-          "description": "Trae solo una mochila pequeña. Podemos guardar las maletas grandes en nuestra recepción, pero no pueden subir a la canastilla por razones de peso y espacio."
+          "description": "Acude únicamente con una mochila pequeña o bolso personal. Por control de peso y espacio en canastilla no se permiten maletas grandes."
         }
       }
     },
@@ -113,7 +112,7 @@
         },
         "breakfast": {
           "question": "¿Cómo es el desayuno?",
-          "answer": "Esencial no incluye desayuno. Transporte + Pirámides, Celebración, Viajero y Globo Privado incluyen desayuno completo; Premium - VIP incluye brunch; Charter incluye coffee break antes del vuelo y brunch en Club Campestre. Confirma cualquier restricción alimenticia."
+          "answer": "Esencial no incluye desayuno. Transporte + Pirámides, Celebración, Viajero y Globo Privado incluyen desayuno completo; Premium - VIP incluye brunch; Charter incluye coffee break y desayuno buffet ligero antes del vuelo y brunch en Club Campestre. Confirma cualquier restricción alimenticia."
         }
       }
     }

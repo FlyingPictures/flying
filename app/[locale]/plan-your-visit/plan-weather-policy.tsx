@@ -38,7 +38,7 @@ export async function PlanWeatherPolicy() {
   
           <section aria-labelledby="weather-cancellation-title" className={`${BLOCK} w-full md:text-left`}>
             <h3 id="weather-cancellation-title" className="italic">{t("companyCancellation.title")}</h3>
-            <p>{t("companyCancellation.description")}</p>
+            <p>{policy("weatherIntro")}</p>
           </section>
 
           <section aria-labelledby="customer-cancellation-title" className="flex w-full flex-col gap-6 rounded-2xl border border-secondary/30 bg-background/20 p-5 md:p-8">
