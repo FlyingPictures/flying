@@ -74,9 +74,12 @@ export function getPackageGallery(slug: ProductSlug): Photo[] {
 const itineraryPhotos: Partial<Record<ProductSlug, readonly (string | null)[]>> = {
   classic: [approved.n958, approved.n1104, selected.sharedFlight, approved["shared-toast"], approved["certificate-group"]],
   transport: [approved.b2304, approved.b2789, selected.sharedFlight, approved.b2716, approved.b1201, approved["buffet-frame"], approved["ground-visit"]],
-  journey: [approved.n963, approved.b2414, selected.sharedFlight, approved.b3118, approved.n637],
-  celebration: [approved.n1151, approved.b2827, approved.b2365, approved.b2664, approved.n1051],
-  private: [approved.n959, approved.boarding, selected.privateBasket, selected.toast, approved.n1014],
+  journey: [
+    approved.n963, approved.b2414, selected.sharedFlight, approved.b3118, approved.n637,
+    approved["buffet-frame"], approved["ground-visit"],
+  ],
+  celebration: [approved.n1151, approved.b2827, approved.b2365, approved.b2664, approved.n1051, approved["buffet-frame"]],
+  private: [approved.n959, approved.boarding, selected.privateBasket, selected.toast, approved.n1014, approved["buffet-frame"]],
   charter: [
     null, // Awaiting a photo of the private pickup and concierge.
     approved.n963,
@@ -84,7 +87,16 @@ const itineraryPhotos: Partial<Record<ProductSlug, readonly (string | null)[]>> 
     selected.snacks,
     approved["ground-visit"],
   ],
-  vip: [null, approved.n365],
+  vip: [
+    approved.n963,
+    approved.n365,
+    approved["pilot-dawn"],
+    selected.toast,
+    approved["certificate-group"],
+    approved["ground-visit"],
+    null, // Awaiting a photo of the bilingual guide during the visit.
+    approved["cave-group"],
+  ],
 };
 
 export function getItineraryPhoto(slug: ProductSlug, stepIndex: number): string | undefined {
