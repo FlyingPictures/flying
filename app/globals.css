@@ -241,20 +241,26 @@
 }
 
 .home-hero {
-  --scene-top: 7.5rem;
+  padding-top: 7.5rem;
   min-height: min(85svh, 66rem);
-  padding-top: calc(var(--scene-top) + clamp(6.5rem, 23svh, 15rem));
+}
+
+.home-hero-body {
+  padding-top: clamp(7rem, 22svh, 15rem);
 }
 
 .home-hero-scene {
-  top: var(--scene-top);
+  top: 0;
   container-type: size;
 }
 
-.home-hero-scene img {
-  /* Cover the frame and pin the top of the subject below the navigation. */
+.home-hero-scene picture {
   --photo-height: max(100cqh, calc(100cqw * var(--height-per-width)));
-  object-position: var(--focus-x) clamp(calc(100cqh - var(--photo-height)), calc(var(--headroom, 1rem) - var(--photo-height) * var(--subject-top)), 0px);
+  --photo-offset: calc(var(--headroom, 1rem) - var(--photo-height) * var(--subject-top));
+}
+
+.home-hero-scene img {
+  object-position: var(--focus-x) clamp(calc(100cqh - var(--photo-height)), var(--photo-offset), 0px);
 }
 
 @media (max-width: 47.999rem) {
@@ -275,8 +281,8 @@
 }
 
 @media (min-width: 48rem) {
-  .home-hero {
-    padding-top: calc(var(--scene-top) + clamp(8rem, 24svh, 20rem));
+  .home-hero-body {
+    padding-top: clamp(9rem, 23svh, 20rem);
   }
 
   .home-hero-intro h1 {
@@ -286,9 +292,26 @@
 
 @media (min-width: 64rem) {
   .home-hero {
-    --scene-top: 3rem;
-    --headroom: 7.75rem;
+    position: relative;
+    isolation: isolate;
+    padding-top: 0;
+  }
+
+  .home-hero-body {
     padding-top: clamp(19rem, calc(10.5rem + 16vw), 44rem);
+  }
+
+  .home-hero-scene {
+    top: 3rem;
+    --headroom: 7.75rem;
+  }
+
+  .home-hero-shade::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 4rem, #0a18204d 7.5rem, #0a182094 12.25rem, transparent 17rem);
+    mask-image: linear-gradient(90deg, black 22rem, transparent 40rem);
   }
 }
 
@@ -300,9 +323,15 @@
   }
 }
 
+@media (min-width: 64rem) and (max-height: 32rem) and (orientation: landscape) {
+  .home-hero-body {
+    --landscape-space: max(15.5rem, calc(3rem + 17vw));
+  }
+}
+
 @media (max-height: 32rem) and (orientation: landscape) {
-  .home-hero {
-    padding-top: calc(var(--scene-top) + 17vw);
+  .home-hero-body {
+    padding-top: var(--landscape-space, clamp(5rem, 12vw, 9rem));
   }
 
   .home-hero-intro {
@@ -344,6 +373,46 @@
     white-space: normal;
     font-size: 2rem;
   }
+}
+
+/* The glass belongs to the compact touch header, below the navigation’s lg breakpoint. */
+@media (max-width: 63.999rem) and (hover: none) and (pointer: coarse) {
+  .home-hero {
+    position: relative;
+    isolation: isolate;
+    --story-diameter: clamp(3.4rem, 16vw, 5rem);
+    --story-row-height: calc(2.3rem + 1.035 * var(--story-diameter));
+    --hero-nav-height: 7.5rem;
+  }
+  /* Only the glass needs the photograph to extend behind the stories. */
+  .home-hero-body { position: static; isolation: auto; overflow: visible; }
+  .home-hero-scene {
+    top: var(--hero-nav-height);
+    --headroom: calc(var(--story-row-height) + 1rem);
+  }
+  .home-hero-scene img {
+    top: clamp(0px, var(--photo-offset), var(--story-row-height));
+  }
+  /* Sample only the strip behind the glass; WebKit can skip a backdrop blur across composited slides. */
+  .home-hero-scene picture::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--story-row-height);
+    background: var(--glass-photo, none) var(--focus-x) min(0px, var(--photo-offset)) / auto var(--photo-height) no-repeat;
+    filter: blur(5px) saturate(.78);
+    clip-path: inset(0);
+    pointer-events: none;
+  }
+  body:has(.home-hero) .mobile-header nav { box-shadow: none; }
+}
+
+@media (max-width: 47.999rem) and (hover: none) and (pointer: coarse) {
+  .home-hero-scene { height: calc(clamp(15rem, 46svh, 35rem) + var(--story-row-height)); }
+}
+
+@media (max-width: 63.999rem) and (max-height: 32rem) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  .home-hero { --story-diameter: 3.75rem; }
 }
 
 .site-frame {

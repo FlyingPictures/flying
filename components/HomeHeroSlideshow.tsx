@@ -12,6 +12,11 @@ function heroSrcSet(slide: (typeof SLIDES)[number]) {
   return widths.map((width) => `${cloudinaryPhotoUrl(slide.publicId, width)} ${width}w`).join(', ');
 }
 
+// Sample the same responsive photograph for the frosted strip after the browser selects its source.
+function syncGlassPhoto(image: HTMLImageElement) {
+  image.parentElement?.style.setProperty('--glass-photo', `url("${image.currentSrc}")`);
+}
+
 export function HomeHeroSlideshow() {
   const containerRef = useRef<HTMLDivElement>(null);
   const firstImageRef = useRef<HTMLImageElement>(null);
@@ -46,6 +51,7 @@ export function HomeHeroSlideshow() {
   useEffect(() => {
     const image = firstImageRef.current;
     if (image?.complete && image.naturalWidth > 0) {
+      syncGlassPhoto(image);
       void image.decode().catch(() => {}).then(() => setReady((loaded) =>
         loaded.includes(0) ? loaded : [...loaded, 0],
       ));
@@ -72,6 +78,11 @@ export function HomeHeroSlideshow() {
       className="pointer-events-none absolute inset-0 overflow-hidden bg-secondary">
       {SLIDES.slice(0, renderedCount).map((slide, index) => (
         <picture key={slide.publicId} data-hero-slide={index} data-current={active === index}
+          style={{
+            '--focus-x': slide.focusX,
+            '--subject-top': slide.subjectTop,
+            '--height-per-width': slide.height / slide.width,
+          } as CSSProperties}
           className={`absolute inset-0 transition-opacity duration-[2200ms] ease-in-out motion-reduce:transition-none ${
             active === index ? 'opacity-100' : 'opacity-0'
           } ${index === 0 ? 'motion-reduce:opacity-100' : 'motion-reduce:opacity-0'}`}>
@@ -82,14 +93,10 @@ export function HomeHeroSlideshow() {
             sizes="(max-width: 640px) max(100vw, 95svh), 100vw"
             alt="" width={slide.width} height={slide.height}
             className="absolute inset-0 h-full w-full object-cover"
-            style={{
-              '--focus-x': slide.focusX,
-              '--subject-top': slide.subjectTop,
-              '--height-per-width': slide.height / slide.width,
-            } as CSSProperties}
             fetchPriority={index === 0 ? 'high' : 'low'}
             decoding="async"
             onLoad={({ currentTarget }) => {
+              syncGlassPhoto(currentTarget);
               void currentTarget.decode().catch(() => {}).then(() => setReady((loaded) =>
                 loaded.includes(index) ? loaded : [...loaded, index],
               ));

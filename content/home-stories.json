@@ -1,0 +1,102 @@
+[
+  {
+    "id": "monarch-2003",
+    "label": { "es": "Fun fact", "en": "Fun fact" },
+    "cover": "flying-stories/2026-11/monarch-cover",
+    "frames": [
+      {
+        "image": "flying-stories/2026-11/monarch",
+        "eyebrow": { "es": "Michoacán · 2003", "en": "Michoacán · 2003" },
+        "title": { "es": "Un globo para la monarca", "en": "A balloon for the monarch" },
+        "body": {
+          "es": "En 2003 organizamos un festival de globos en Michoacán para celebrar la llegada de la mariposa monarca.",
+          "en": "In 2003, we held a balloon festival in Michoacán to welcome the returning monarch butterflies."
+        }
+      },
+      {
+        "image": "flying-stories/2026-11/monarch-detail",
+        "eyebrow": { "es": "Detalle de archivo", "en": "From the archive" },
+        "title": { "es": "Encima del ala", "en": "Just above the wing" },
+        "body": {
+          "es": "Mira justo encima del ala naranja. Ahí se alcanza a leer XB-IPS, la matrícula del globo.",
+          "en": "Look closely at the orange wing. Just above it you can read XB-IPS, the balloon’s registration."
+        }
+      }
+    ]
+  },
+  {
+    "id": "jet-news-2004",
+    "label": { "es": "Archivo", "en": "Archive" },
+    "cover": "flying-stories/2026-11/archive-cover",
+    "frames": [
+      {
+        "image": "flying-stories/2026-11/jet-news",
+        "eyebrow": { "es": "Jet News · 2004", "en": "Jet News · 2004" },
+        "title": { "es": "Sean y el globo Telcel", "en": "Sean and the Telcel balloon" },
+        "body": {
+          "es": "Guardamos este ejemplar de noviembre de 2004. Ahí aparecen nuestro cofundador Sean Byrne y el globo Telcel que llevó de gira por México.",
+          "en": "We kept this November 2004 issue. Inside are our co-founder Sean Byrne and the Telcel balloon he took on tour across Mexico."
+        }
+      }
+    ]
+  },
+  {
+    "id": "named-balloons",
+    "label": { "es": "La flota", "en": "Our fleet" },
+    "cover": "flying-stories/2026-11/fleet-cover",
+    "frames": [
+      {
+        "image": "flying-stories/2026-11/turco",
+        "eyebrow": { "es": "Nuestra flota", "en": "Our fleet" },
+        "title": { "es": "Él es Turco", "en": "Meet Turco" },
+        "body": {
+          "es": "Nuestros globos tienen nombre. Si ves pasar uno a cuadros rojos y blancos, ya sabes cómo se llama.",
+          "en": "Our balloons have names. If you spot this red-and-white checkerboard overhead, you’ll know which one it is."
+        }
+      },
+      {
+        "image": "flying-stories/2026-11/turquesa",
+        "eyebrow": { "es": "Nuestra flota", "en": "Our fleet" },
+        "title": { "es": "Y este es Turquesa", "en": "And this is Turquesa" },
+        "body": {
+          "es": "La franja turquesa sobre la canastilla delata su nombre. Cameron Balloons fabricó este globo en Bristol, Inglaterra.",
+          "en": "The turquoise band above the basket gives its name away. Cameron Balloons built it in Bristol, England."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dawn-valley",
+    "label": { "es": "Viajeros", "en": "Guest stories" },
+    "cover": "flying-stories/2026-11/dawn-cover",
+    "frames": [
+      {
+        "image": "flying-stories/2026-11/dawn",
+        "video": "flying-stories/2026-11/dawn",
+        "eyebrow": { "es": "Teotihuacán", "en": "Teotihuacán" },
+        "title": { "es": "Amanece en el valle", "en": "First light in the valley" },
+        "body": {
+          "es": "Los globos ya están en el aire cuando el sol asoma sobre los cerros.",
+          "en": "The balloons are already in the air as the sun peeks over the hills."
+        }
+      }
+    ]
+  },
+  {
+    "id": "featured-offer",
+    "packageSlug": "transport",
+    "label": { "es": "Selección", "en": "Our pick" },
+    "cover": "flying-stories/2026-11/transport-pyramids-cover",
+    "frames": [
+      {
+        "image": "flying-stories/2026-11/transport-pyramids",
+        "eyebrow": { "es": "Paquete destacado", "en": "Featured package" },
+        "title": { "es": "Vuelo y pirámides", "en": "Flight and pyramids" },
+        "body": {
+          "es": "Vuela en globo y recorre las pirámides de Teotihuacán. Incluye transporte redondo compartido, desayuno y entrada a la zona arqueológica.",
+          "en": "Take a balloon flight and explore the pyramids of Teotihuacán. Shared round-trip transport, breakfast and admission to the archaeological site are included."
+        }
+      }
+    ]
+  }
+]

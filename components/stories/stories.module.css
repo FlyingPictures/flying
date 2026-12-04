@@ -1,0 +1,242 @@
+.rail {
+  --diameter: clamp(2.95rem, 17vw, 5.25rem);
+  flex: none;
+  background: var(--background);
+  display: flex;
+  align-items: flex-start;
+  justify-content: safe center;
+  gap: calc(var(--diameter) * .13);
+  padding: .65rem max(.5rem, env(safe-area-inset-right)) .6rem max(.5rem, env(safe-area-inset-left));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar { display: none; }
+
+.preview {
+  display: grid;
+  flex: 0 0 var(--diameter);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: calc(var(--diameter) * .035);
+  min-width: 0;
+  border-radius: .4rem;
+  color: var(--secondary);
+  font: 500 .75rem/1.25 var(--font-inter), sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.preview > span:last-child { white-space: nowrap; }
+@media (max-width: 22rem) {
+  .preview { font-size: .6875rem; }
+}
+.ring {
+  display: block;
+  box-sizing: border-box;
+  width: var(--diameter);
+  height: var(--diameter);
+  padding: calc(var(--diameter) * .035);
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, #ffcc39, #ff9633 17%, #ff3469 37%, #d616a7 58%, #c81aaa 72%, #ff5b45 88%, #ffcc39);
+  transition: transform .18s cubic-bezier(.2,.75,.25,1);
+}
+.ring img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: calc(var(--diameter) * .04) solid var(--background);
+  border-radius: inherit;
+}
+.preview[data-seen="true"] .ring { background: #acb5b8; }
+.preview:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+.dialog button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+/* WebKit can mark both modal autofocus and the returning trigger as focus-visible after a tap. */
+.rail[data-pointer-input] :is(button, a, dialog):focus { outline: none; }
+@media (hover: hover) { .preview:hover .ring { transform: scale(1.045); } }
+.preview:active .ring { transform: scale(.94); }
+@media (min-width: 64rem) {
+  .rail {
+    --diameter: 5rem;
+    position: absolute;
+    z-index: 1;
+    inset: 10.2rem 0 auto;
+    justify-content: flex-start;
+    padding: .25rem max(3.8vw, calc((100vw - 90rem) / 2)) .65rem;
+    background: transparent;
+  }
+  .preview { color: white; }
+  .preview > span:last-child { text-shadow: 0 1px 2px rgb(8 23 30 / .23); }
+  .ring img { border-color: rgb(25 28 30 / .93); }
+  .preview[data-seen="true"] .ring { background: rgb(239 243 245 / .75); }
+  .preview:focus-visible { outline-color: white; }
+}
+@media (max-height: 32rem) and (orientation: landscape) {
+  .rail { --diameter: 3.75rem; }
+}
+
+/* Put the optical surface on its own layer so the modal keeps its viewport positioning. */
+@media (max-width: 63.999rem) and (hover: none) and (pointer: coarse) {
+  .rail {
+    --diameter: var(--story-diameter);
+    position: relative;
+    inset: auto;
+    isolation: isolate;
+    justify-content: safe center;
+    gap: calc(var(--diameter) * .13);
+    padding: 10px max(.5rem, env(safe-area-inset-right)) 11px max(.5rem, env(safe-area-inset-left));
+    background: transparent;
+  }
+  .rail::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(155deg, rgb(187 206 242 / .15), rgb(73 92 127 / .10) 60%, rgb(115 139 178 / .12)), rgb(34 46 65 / .34);
+    box-shadow: inset 0 -1px rgb(212 229 253 / .29);
+  }
+  .preview { color: white; }
+  .preview > span:last-child { text-shadow: 0 1px 2px rgb(13 22 38 / .6); }
+  .preview:focus-visible { outline-color: white; }
+  .ring img { border-color: rgb(49 60 76 / .9); }
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100vw - 2rem), 24rem, 47dvh);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #172125;
+  box-shadow: 0 14px 55px rgb(5 16 20 / .22);
+  color: white;
+  text-align: left;
+}
+.dialog::backdrop { background: rgb(13 16 19 / .70); backdrop-filter: blur(4px); }
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  font: 400 1rem/1.4 var(--font-inter), sans-serif;
+}
+.stage { position: absolute; inset: 0; z-index: -1; perspective: 95rem; pointer-events: none; }
+.face {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  background: #172125;
+  backface-visibility: hidden;
+}
+.face[data-entering="true"] { visibility: hidden; }
+.media, .media img, .media video, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.media { z-index: -2; }
+.media img, .media video { object-fit: cover; }
+.shade {
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(9 14 19 / .58), transparent 22%),
+    linear-gradient(0deg, rgb(7 15 21 / .92), rgb(7 15 21 / .72) 21%, rgb(7 15 21 / .22) 44%, transparent 59%);
+}
+.top { padding: .58rem .65rem 0; }
+.progress { display: flex; gap: 3px; }
+.progress > span { flex: 1; height: 2.5px; border-radius: 3px; background: rgb(255 255 255 / .42); overflow: hidden; }
+.progress > span > span { display: block; height: 100%; background: white; transform-origin: left; }
+.controls, .footer { display: flex; align-items: center; }
+.controls { margin-top: .2rem; }
+.avatar {
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-left: .15rem;
+  padding: 3px;
+  border-radius: 50%;
+  background: #ed1c24;
+  object-fit: contain;
+}
+.byline { display: grid; gap: 1px; margin: 0 auto 0 .55rem; line-height: 1.18; }
+.byline b { font-size: .82rem; font-weight: 600; }
+.byline span { font-size: .7rem; color: rgb(255 255 255 / .88); }
+.dialog button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  cursor: pointer;
+  color: white;
+  transition: background-color .15s, opacity .15s;
+}
+.dialog button:disabled { opacity: .3; cursor: default; }
+.dialog button svg { width: 1.32rem; height: 1.32rem; stroke-width: 1.85; }
+.controls button:last-child svg { width: 1.58rem; height: 1.58rem; }
+@media (hover: hover) { .dialog button:hover:enabled { background: rgb(255 255 255 / .12); } }
+.caption { margin: auto 1.4rem 3.9rem; }
+.caption small {
+  display: block;
+  margin-bottom: .45rem;
+  font-size: .75rem;
+  font-weight: 500;
+  color: #ffe5b8;
+}
+.caption h2 {
+  font: 600 clamp(1.65rem, 4.2dvh, 2.25rem)/1.08 var(--font-inter), sans-serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  text-align: left;
+}
+.caption p { margin-top: .58rem; font-size: clamp(.84rem, 1.85dvh, .98rem); line-height: 1.45; color: #fafafa; }
+.footer { justify-content: flex-end; gap: .15rem; margin: auto .75rem .55rem 1.4rem; }
+.packageLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  margin-right: auto;
+  padding: .55rem 1rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--secondary);
+  font-size: .86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.packageLink:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+@media (hover: hover) { .packageLink:hover { background: #fff1d9; } }
+.footer button { color: rgb(255 255 255 / .88); }
+@media (prefers-reduced-motion: no-preference) {
+  .dialog:not([data-dragging]) { transition: transform .2s cubic-bezier(.2,.75,.25,1); }
+  .dialog[open]::backdrop { animation: shadeIn .22s ease-out; }
+  .dialog[data-closing]::backdrop { opacity: 0; transition: opacity .2s; }
+
+  .top, .footer, .caption, .shade { transition: opacity .16s ease; }
+  .card[data-held="true"] :is(.top, .caption, .footer, .shade) { opacity: 0; transition-delay: .2s; }
+  @keyframes shadeIn { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .ring, .dialog button { transition: none; } }
+@media (max-height: 38rem) {
+  .dialog { width: min(calc(100vw - 2rem), 19rem, 65dvh); }
+  .card { aspect-ratio: 3 / 4; }
+  .caption { margin: auto 1rem 3.35rem; }
+  .footer { margin: auto .65rem .35rem 1rem; }
+}
+@media (max-height: 27rem) {
+  .dialog { width: min(calc(100vw - 2rem), 20rem, 84dvh); }
+  .card { aspect-ratio: 15 / 16; }
+  .caption h2 { font-size: 1.35rem; }
+  .caption small, .caption p { margin-block: .25rem; }
+}

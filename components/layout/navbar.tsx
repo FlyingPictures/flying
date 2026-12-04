@@ -195,7 +195,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      <header className={cn("lg:hidden fixed top-0 inset-x-0 z-50 transition-transform duration-200 motion-reduce:transition-none has-[:focus-visible]:translate-y-0", isHeaderHidden ? "-translate-y-32" : scrollY > 80 && !isSheetOpen && "-translate-y-12")}>
+      <header className={cn("mobile-header lg:hidden fixed top-0 inset-x-0 z-50 transition-transform duration-200 motion-reduce:transition-none has-[:focus-visible]:translate-y-0", isHeaderHidden ? "-translate-y-32" : scrollY > 80 && !isSheetOpen && "-translate-y-12")}>
         <HeaderBanner />
         <nav className="flex h-18 items-center justify-between gap-1 bg-white px-1 shadow-md min-[360px]:px-3 sm:px-6">
           <Link

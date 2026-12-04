@@ -25,3 +25,25 @@ export function cloudinaryPhotoUrl(publicId: string, width: number, aspectRatio?
     : `c_limit,w_${imageWidth}`;
   return `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/${resize}/f_auto,q_auto:good/${cleanId}`;
 }
+
+// Cover and poster may be omitted in the monthly catalog. Cloudinary can render
+// the first video frame as an image without sending video bytes to the homepage.
+type StoryMedia = { image?: string; video?: string };
+type StoryImageSize = 'cover' | 'viewer';
+
+export function storyImageUrl(media: StoryMedia, size: StoryImageSize): string {
+  const id = media.image ?? media.video;
+  if (!id) throw new Error('La pantalla necesita una imagen o un video.');
+  const asset = id.split('/').map(encodeURIComponent).join('/');
+  const resize = size === 'cover' ? 'c_fill,g_center,w_144,h_144' : 'c_limit,w_960,h_1440';
+  const quality = size === 'cover' ? 'q_auto:eco' : 'q_auto:good';
+  const base = `https://res.cloudinary.com/${CLOUD_NAME}`;
+  return media.image
+    ? `${base}/image/upload/${resize}/${quality},f_auto/${asset}`
+    : `${base}/video/upload/so_0/${resize}/${quality}/${asset}.jpg`;
+}
+
+export function storyVideoUrl(id: string): string {
+  const asset = id.split('/').map(encodeURIComponent).join('/');
+  return `https://res.cloudinary.com/${CLOUD_NAME}/video/upload/c_limit,w_720,h_1280/q_auto:good,vc_h264,ac_none/${asset}.mp4`;
+}

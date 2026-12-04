@@ -190,10 +190,42 @@ for (const slug of detailedProducts) {
   }
 }
 
+const stories = JSON.parse(await readFile(path.join(root, 'content/home-stories.json'), 'utf8'));
+if (stories.length !== 5) errors.push('home-stories: se esperan cinco círculos activos');
+const featuredOffer = stories.find((story) => story.id === 'featured-offer');
+if (!detailedProducts.includes(featuredOffer?.packageSlug)) {
+  errors.push('home-stories: la historia permanente featured-offer necesita un packageSlug del catálogo activo');
+}
+const storyIds = new Set();
+for (const [index, story] of stories.entries()) {
+  const location = `home-stories[${index}]`;
+  if (!story.id || storyIds.has(story.id)) errors.push(`${location}: falta un id único`);
+  storyIds.add(story.id);
+  if (!Array.isArray(story.frames) || !story.frames.length) {
+    errors.push(`${location}: falta al menos una pantalla`);
+    continue;
+  }
+  for (const [i, frame] of story.frames.entries()) {
+    if (!frame.image && !frame.video) errors.push(`${location}.frames[${i}]: falta image o video`);
+  }
+  const media = [story.cover, ...story.frames.flatMap((frame) => [frame.image, frame.video])];
+  for (const id of media.filter((value) => value !== undefined)) {
+    if (typeof id !== 'string' || !id.trim() || id.split('/').some((part) =>
+      !part || part === '.' || part === '..' || /[?&#%:<>+]/.test(part))) {
+      errors.push(`${location}: usa el Public ID de Cloudinary, con su ruta y sin extensión`);
+    }
+  }
+  for (const text of [story.label, ...story.frames.flatMap((frame) => [frame.title, frame.eyebrow, frame.body])]) {
+    for (const locale of locales) {
+      if (typeof text?.[locale] !== 'string' || !text[locale].trim()) errors.push(`${location}: falta texto en ${locale}`);
+    }
+  }
+}
+
 if (errors.length) {
   console.error(`Validación fallida con ${errors.length} problema(s):`);
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
-  console.log(`Datos válidos: ${referenceFiles.length} archivos bilingües y ${expectedProducts.length} productos por idioma.`);
+  console.log(`Datos válidos: ${referenceFiles.length} archivos bilingües, ${expectedProducts.length} productos por idioma y ${stories.length} historias.`);
 }
