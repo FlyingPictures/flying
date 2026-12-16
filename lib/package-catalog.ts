@@ -20,6 +20,11 @@ export const NEW_PACKAGE_SLUGS = [
 
 export type NewPackageSlug = (typeof NEW_PACKAGE_SLUGS)[number];
 
+// Display order shared by the flight catalogue and the next-flight link.
+export const CATALOG_FLIGHTS = [
+  "transport", "classic", "journey", "celebration", "private", "charter", "vip",
+] as const satisfies readonly NewPackageSlug[];
+
 export interface PackageOffer {
   names: { es: string; en: string };
   mode: "shared" | "private";

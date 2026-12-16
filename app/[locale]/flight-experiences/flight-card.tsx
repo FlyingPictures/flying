@@ -7,8 +7,8 @@ import {
   PRODUCT_PRICING,
   getPriceDisplay,
   getProductName,
-  type ProductSlug,
 } from "@/lib/commercial-config";
+import { CATALOG_FLIGHTS } from "@/lib/package-catalog";
 import { Link } from "@/i18n/routing";
 import {
   TRIPADVISOR_PROFILE_URL,
@@ -17,17 +17,7 @@ import {
 } from "@/lib/tripadvisor-reviews";
 import { cn } from "@/lib/utils";
 
-type FlightId = ProductSlug;
-
-const CATALOG_FLIGHTS = [
-  "transport",
-  "classic",
-  "journey",
-  "celebration",
-  "private",
-  "charter",
-  "vip",
-] as const satisfies readonly FlightId[];
+type FlightId = (typeof CATALOG_FLIGHTS)[number];
 
 const IMAGE_POSITION: Partial<Record<FlightId, string>> = {
   transport: "object-[center_48%]",
@@ -39,7 +29,7 @@ const IMAGE_POSITION: Partial<Record<FlightId, string>> = {
   vip: "object-[center_46%]",
 };
 
-const CARD_CATEGORY: Record<(typeof CATALOG_FLIGHTS)[number], string> = {
+const CARD_CATEGORY: Record<FlightId, string> = {
   transport: "complete",
   classic: "shared",
   journey: "complete",
@@ -109,7 +99,7 @@ function FlightCard({
   locale,
   featured = false,
 }: {
-  id: (typeof CATALOG_FLIGHTS)[number];
+  id: FlightId;
   t: Awaited<ReturnType<typeof getTranslations>>;
   locale: string;
   featured?: boolean;
@@ -246,7 +236,7 @@ function stripIdealPrefix(text: string) {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-function getIntentId(id: (typeof CATALOG_FLIGHTS)[number]) {
+function getIntentId(id: FlightId) {
   if (id === "transport") return "catalog-complete";
   if (id === "classic") return "catalog-shared";
   if (id === "celebration") return "catalog-celebration";

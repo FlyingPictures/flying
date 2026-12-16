@@ -1,5 +1,10 @@
 {
   "product": {
+    "navigation": {
+      "label": "Browse flights",
+      "all": "All packages",
+      "next": "Next flight"
+    },
     "gallery": {
       "title": "Photo gallery",
       "allPhotos": "View {total} photos",

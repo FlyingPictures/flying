@@ -1,5 +1,10 @@
 {
   "product": {
+    "navigation": {
+      "label": "Explorar vuelos",
+      "all": "Todos los paquetes",
+      "next": "Siguiente vuelo"
+    },
     "gallery": {
       "title": "Galería de fotos",
       "allPhotos": "Ver {total} fotos",
