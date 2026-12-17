@@ -232,7 +232,13 @@ export default function Navbar() {
         </div>
         <LanguageSwitcher />
         {showFlightPicker && (
-          <Link href="/flight-experiences#catalog-complete" onClick={close} className={styles.book}>{t("bookFlight")}</Link>
+          <Link
+            href={path === "/" ? "/flight-experiences" : "/flight-experiences#catalog-complete"}
+            onClick={close}
+            className={styles.book}
+          >
+            {t("bookFlight")}
+          </Link>
         )}
         <button ref={toggle} type="button" className={styles.toggle} aria-expanded={mobile}
           aria-label={mobile ? t("closeMenu") : t("openMenu")} aria-controls={mobile ? "mobile-navigation" : undefined}
