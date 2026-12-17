@@ -1,5 +1,6 @@
 import createNextIntlPlugin from 'next-intl/plugin';
 import type { NextConfig } from 'next';
+import { siteImage } from './lib/site-image';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
@@ -14,11 +15,6 @@ const nextConfig: NextConfig = {
         hostname: 'res.cloudinary.com',
         pathname: '/**',
       },
-      {
-        protocol: 'https',
-        hostname: 'dynamic-media-cdn.tripadvisor.com',
-        pathname: '/media/photo-o/**',
-      },
     ],
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
@@ -26,6 +22,24 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 160,
     dangerouslyAllowSVG: false,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+  },
+
+  async redirects() {
+    // Keep existing bookmarks, installed app icons and links to the archive scans working.
+    const previousImages = [
+      'archive/dawn.webp', 'archive/filmografia-original.webp', 'archive/jet-news.webp',
+      'archive/telcel.webp', 'archive/trayectoria-mexico.webp', 'archive/turco.webp',
+      'archive/turquesa.webp', 'stories/monarch.webp', 'cameron-balloons.png',
+      'flags/gb.png', 'flags/mx.png', 'reviews/google.png', 'reviews/tripadvisor.svg',
+      'reviews/viator.svg', 'favicon.svg', 'favicon.ico', 'favicon-16x16.png',
+      'favicon-32x32.png', 'apple-touch-icon.png', 'android-chrome-192x192.png',
+      'android-chrome-512x512.png', 'file.svg', 'globe.svg', 'next.svg', 'vercel.svg', 'window.svg',
+    ];
+    return previousImages.map(path => ({
+      source: `/${path}`,
+      destination: siteImage(path === 'favicon.ico' ? 'favicon-legacy.ico' : path),
+      permanent: true,
+    }));
   },
 
   async rewrites() {

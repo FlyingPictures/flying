@@ -1,4 +1,8 @@
+import { siteImage } from "./site-image";
+
 export const SITE_URL = "https://flyingpictures.mx";
+
+export const CAMERON_BALLOONS_URL = "https://www.cameronballoons.co.uk/";
 
 export const SITE_NAME = "Flying Pictures México";
 
@@ -39,7 +43,7 @@ export const SITE_SOCIALS = [
   "https://www.instagram.com/flyingpictures_mexico",
 ] as const;
 
-export const SITE_LOGO_URL = `${SITE_URL}/favicon.svg`;
+export const SITE_LOGO_URL = siteImage("favicon.svg");
 
 export function localizedUrl(locale: string, path = "") {
   const normalizedPath = path && !path.startsWith("/") ? `/${path}` : path;

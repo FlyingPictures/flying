@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { CloudinaryImage } from "@/components/CloudinaryImage";
+import { siteImage } from "@/lib/site-image";
 import { IMAGES } from "@/lib/images";
 import {
   TRIPADVISOR_PROFILE_URL,
@@ -237,9 +238,9 @@ function CurrentDate() {
 }
 
 const PLATFORM_LOGOS = {
-  Tripadvisor: { src: "/reviews/tripadvisor.svg", width: 130, height: 20, compactSize: "h-[11px] sm:h-[14px]", cardSize: "h-[14px]" },
-  Viator: { src: "/reviews/viator.svg", width: 80, height: 20, compactSize: "h-[14px] sm:h-[17px]", cardSize: "h-[17px]" },
-  Google: { src: "/reviews/google.png", width: 74, height: 25, compactSize: "h-4 sm:h-5", cardSize: "h-5" },
+  Tripadvisor: { src: siteImage("reviews/tripadvisor.svg"), width: 130, height: 20, compactSize: "h-[11px] sm:h-[14px]", cardSize: "h-[14px]" },
+  Viator: { src: siteImage("reviews/viator.svg"), width: 80, height: 20, compactSize: "h-[14px] sm:h-[17px]", cardSize: "h-[17px]" },
+  Google: { src: siteImage("reviews/google.png"), width: 74, height: 25, compactSize: "h-4 sm:h-5", cardSize: "h-5" },
 } as const;
 
 function PlatformLogo({ platform, compact = false }: { platform: TravelerReview["platform"]; compact?: boolean }) {

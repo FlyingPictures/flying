@@ -54,7 +54,7 @@ function WhatsAppContacts({ message, packageId, onContactClick }: Pick<WhatsAppM
                 onClick={onContactClick} aria-label={t("contactLabel", { name, phone: display })}
                 className="flex cursor-pointer items-start gap-3 rounded-lg outline-none transition-colors data-[highlighted]:bg-[#f0f2f5]">
                 <span data-contact-photo={name} aria-hidden="true" className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-[#d9fdd3] text-lg font-medium text-[#008069]">
-                  {photoSrc ? <Image src={photoSrc} width={48} height={48} alt="" className="size-full rounded-full object-cover" /> : name[0]}
+                  {photoSrc ? <Image unoptimized src={photoSrc} width={48} height={48} alt="" className="size-full rounded-full object-cover" /> : name[0]}
                   <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-white bg-[#25d366]" />
                 </span>
                 <span className="min-w-0 flex-1">

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/site-config";
+import { SITE_LOGO_URL, SITE_URL } from "@/lib/site-config";
+import { siteImage } from "@/lib/site-image";
 import { getLocale } from "next-intl/server";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" }, apple: "/apple-touch-icon.png" },
+  icons: { icon: { url: SITE_LOGO_URL, type: "image/svg+xml" }, apple: siteImage("apple-touch-icon.png") },
   metadataBase: new URL(SITE_URL),
 };
 

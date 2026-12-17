@@ -17,7 +17,7 @@ export function cloudinaryOgUrl(publicId: string): string {
 }
 
 // Photo delivery is separate from logos and other existing artwork.
-export function cloudinaryPhotoUrl(publicId: string, width: number, aspectRatio?: string, gravity: 'center' | 'faces' = 'center'): string {
+export function cloudinaryPhotoUrl(publicId: string, width: number, aspectRatio?: string, gravity: PhotoGravity = 'center'): string {
   const cleanId = publicId.replace(/^v\d+\//, '');
   const imageWidth = Math.min(3840, Math.max(1, Math.round(width)));
   const resize = aspectRatio
@@ -25,6 +25,8 @@ export function cloudinaryPhotoUrl(publicId: string, width: number, aspectRatio?
     : `c_limit,w_${imageWidth}`;
   return `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/${resize}/f_auto,q_auto:good/${cleanId}`;
 }
+
+export type PhotoGravity = 'center' | 'faces' | `xy_center,x_${number},y_${number}`;
 
 // Cover and poster may be omitted in the monthly catalog. Cloudinary can render
 // the first video frame as an image without sending video bytes to the homepage.

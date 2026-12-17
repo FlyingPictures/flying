@@ -1,5 +1,8 @@
 import { ENRIQUE_PHOTOS } from "./enrique-photos";
 
+const britishMindMexicanHeart = "minigallery3_wbdxcz";
+const monarchBalloon = { publicId: "Mariposa_monarca_sqd2vg", width: 1920, height: 1080 } as const;
+
 export const IMAGES = {
   home: {
     hero: {
@@ -8,16 +11,16 @@ export const IMAGES = {
         { publicId: "hero1_rszxmn", width: 2160, height: 1715, focusX: "49%", subjectTop: 0.21 },
         { publicId: "thumbnail_zjstmn", width: 3840, height: 2560, focusX: "54%", subjectTop: 0.145 },
         { publicId: "thumbnail_vnugqt", width: 3840, height: 2560, focusX: "38%", subjectTop: 0.308 },
-        { publicId: "Mariposa_monarca_sqd2vg", width: 1920, height: 1080, focusX: "50%", subjectTop: 0.05 },
+        { ...monarchBalloon, focusX: "50%", subjectTop: 0.05 },
       ],
     },
     brandLogos: [
-      { publicId: "bbclogo150150_kqylht", alt: "BBC" },
-      { publicId: "columbialogo_birqjy", alt: "Columbia" },
-      { publicId: "Discoveryogo150150_qrubrn", alt: "Discovery" },
-      { publicId: "natgeoogo150150_leob98", alt: "National Geographic" },
-      { publicId: "redbullogo150150_z0uxsl", alt: "Red Bull" },
-      { publicId: "telcelogo150150_wslrln", alt: "Telcel" },
+      { publicId: "bbclogo150150_kqylht", alt: "BBC", group: "media" },
+      { publicId: "columbialogo_birqjy", alt: "Columbia", group: "company" },
+      { publicId: "Discoveryogo150150_qrubrn", alt: "Discovery", group: "media" },
+      { publicId: "natgeoogo150150_leob98", alt: "National Geographic", group: "media" },
+      { publicId: "redbullogo150150_z0uxsl", alt: "Red Bull", group: "company" },
+      { publicId: "telcelogo150150_wslrln", alt: "Telcel", group: "company" },
     ],
     liveMonitoring: {
       background: "Rectangle_40_lkwnum",
@@ -45,7 +48,7 @@ export const IMAGES = {
       cards: [
         "minigallery1_auhyyf",
         "Rectangle_42_1_wzpq0p",
-        "minigallery3_wbdxcz",
+        britishMindMexicanHeart,
       ],
     },
     reviews: {
@@ -96,6 +99,10 @@ export const IMAGES = {
   },
 
   safety: {
+    historyHero: {
+      publicId: "flying-pictures/site/legado/andre-heller-escultura-roja-japon",
+      width: 1800, height: 1279, objectPosition: "38% 30%",
+    },
     hero: { background: "Rectangle_33_1_ltf6qb" },
     legacy: { background: "Rectangle_36_1_jk4r63" },
     finest: {
@@ -110,11 +117,11 @@ export const IMAGES = {
     safety: { background: "Rectangle_40_lkwnum" },
     tale: {
       cards: [
-        "Rectangle_41_4_p6etxl",
-        "Rectangle_41_5_1_q9jkki",
-        "Rectangle_41_6_qcbkkl",
-        "Rectangle_41_4_p6etxl",
-        ENRIQUE_PHOTOS.today
+        { publicId: "flying-pictures/site/legado/archivo-britanico-flying-pictures", width: 1080, height: 1350, objectPosition: "50% 27%" },
+        { publicId: britishMindMexicanHeart, width: 365, height: 437, objectPosition: "50% 28%" },
+        { publicId: "flying-pictures/site/legado/aviacion-corporativa-helicoptero", width: 1436, height: 601, objectPosition: "68% 42%", aspectRatio: "5:6", gravity: "xy_center,x_985,y_300" },
+        { publicId: ENRIQUE_PHOTOS.pyramids, width: 2752, height: 1536, objectPosition: "55% 45%", aspectRatio: "5:6" },
+        { publicId: ENRIQUE_PHOTOS.today, width: 2752, height: 1536, objectPosition: "52% 55%" },
       ],
     },
   },
