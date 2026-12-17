@@ -28,7 +28,9 @@
 }
 .banner a { display: inline-flex; align-items: center; min-height: var(--contact-height, 30px); }
 @media (width < 40rem) {
-  .banner > span:first-child { display: none; }
+  .banner { flex-direction: column; gap: 0; padding-top: .25rem; }
+  .banner > span:first-child { letter-spacing: .04em; }
+  .banner a { min-height: 1.875rem; }
 }
 
 .nav {

@@ -33,6 +33,9 @@
 
 :root {
   --contact-height: 1.875rem;
+  @media (width < 40rem) {
+    --contact-height: 3rem;
+  }
   --background: oklch(1 0 0);
   --foreground: oklch(0.2864 0.0496 218.94);
   --primary: oklch(0.785 0.1541 69.83);
