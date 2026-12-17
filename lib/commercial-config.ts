@@ -40,8 +40,11 @@ export function getProductName(slug: ProductSlug, locale: string) {
 
 export const BOOKING_URLS: Partial<Record<ProductSlug, string>> = PEEK_BOOKING_URLS;
 
-export function getReservationLabel(slug: ProductSlug, locale: string) {
-  if (BOOKING_URLS[slug]) return locale === "es" ? "Reservar" : "Book now";
+export function getReservationLabel(slug: ProductSlug, locale: string, location?: string) {
+  if (BOOKING_URLS[slug]) {
+    if (location === "product_detail") return locale === "es" ? "Ver fechas disponibles" : "See available dates";
+    return locale === "es" ? "Ver fechas" : "See dates";
+  }
   if (slug === "corporate") return locale === "es" ? "Solicitar cotización" : "Request a quote";
   return locale === "es" ? "Consultar disponibilidad" : "Ask about availability";
 }

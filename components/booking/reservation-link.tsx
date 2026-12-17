@@ -11,7 +11,7 @@ type ReservationLinkProps = Omit<HTMLAttributes<HTMLElement>, "children"> & {
 };
 
 export function ReservationLink({ slug, locale, location, onClick, ...props }: ReservationLinkProps) {
-  const label = getReservationLabel(slug, locale);
+  const label = getReservationLabel(slug, locale, location);
   const bookingUrl = BOOKING_URLS[slug];
   if (!bookingUrl) return (
     <WhatsAppMenu message={getInquiryMessage(slug, locale)} packageId={slug} location={location} onContactClick={onClick}>

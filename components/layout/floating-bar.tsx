@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/routing";
+import { usePathname } from "@/i18n/routing";
 import { ReservationLink } from "@/components/booking/reservation-link";
 import { WhatsAppMenu, ContactMenuLabel } from "@/components/booking/whatsapp-menu";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,6 @@ export function FloatingBar() {
   const slug = pathname.startsWith("/product/") && isProductSlug(candidate) ? candidate : null;
   const price = slug && PRODUCT_PRICING[slug] ? getPriceDisplay(PRODUCT_PRICING[slug], locale) : null;
   const isContact = pathname === "/contact";
-  const showCatalogLink = !slug && !isContact && pathname !== "/flight-experiences";
   const pastBookingOptions = useSyncExternalStore(subscribeToViewportChanges, () => {
     if (!slug) return window.scrollY > 80;
     const options = document.getElementById(`booking-options-${slug}`);
@@ -57,7 +56,6 @@ export function FloatingBar() {
         {isContact && <span className="hidden flex-col px-3 text-xs sm:flex"><strong>{concierge("hours")}</strong>{concierge("location")}</span>}
         <div className={cn("flex items-center gap-1", slug && "max-md:flex-1 max-md:justify-end max-[519px]:[&>a]:flex-1 max-[519px]:[&>button[data-package-id]]:flex-1")}>
           {slug && <Button asChild size="xs" className={actionClass}><ReservationLink slug={slug} locale={locale} location="floating_bar" /></Button>}
-          {showCatalogLink && <Button asChild size="xs" className={actionClass}><Link href="/flight-experiences">{t("bookFlight")}</Link></Button>}
           {(!slug || BOOKING_URLS[slug]) && <WhatsAppMenu message={slug ? getInquiryMessage(slug, locale) : undefined}
             packageId={slug ?? undefined} location="floating_bar" onOpenChange={setMessaging}>
             <button type="button"

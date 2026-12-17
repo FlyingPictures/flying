@@ -107,8 +107,7 @@ export default function Navbar() {
   const open = mobile || !!category
   const slug = path.split("/")[2] ?? ""
   const product = path.startsWith("/product/") && isProductSlug(slug)
-  const booking = product ? `#booking-options-${slug}`
-    : path === "/flight-experiences" ? "#catalog-complete" : "/flight-experiences"
+  const showFlightPicker = !product && path !== "/flight-experiences"
 
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const hovered = useRef<Category | null>(null)
@@ -232,9 +231,9 @@ export default function Navbar() {
           {trigger("flights")}{trigger("heritage")}{plan}{contact}
         </div>
         <LanguageSwitcher />
-        {booking.startsWith("#")
-          ? <a href={booking} onClick={close} className={styles.book}>{t("bookFlight")}</a>
-          : <Link href={booking} onClick={close} className={styles.book}>{t("bookFlight")}</Link>}
+        {showFlightPicker && (
+          <Link href="/flight-experiences#catalog-complete" onClick={close} className={styles.book}>{t("bookFlight")}</Link>
+        )}
         <button ref={toggle} type="button" className={styles.toggle} aria-expanded={mobile}
           aria-label={mobile ? t("closeMenu") : t("openMenu")} aria-controls={mobile ? "mobile-navigation" : undefined}
           onClick={() => {
