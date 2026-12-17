@@ -3,6 +3,8 @@
 import { useRef, useState } from 'react'
 import { CameronBalloonsLogo } from "@/components/CameronBalloonsLogo";
 import { CloudinaryPhoto } from '@/components/CloudinaryPhoto'
+import { ArrowUpRight } from 'lucide-react'
+import { CAMERON_BALLOONS_URL } from '@/lib/site-config'
 import { IMAGES } from '@/lib/images'
 import { useTranslations } from 'next-intl'
 
@@ -41,10 +43,14 @@ export function SafetyFinest() {
     dragStart.current = null
   }
 
-  const onTouchStart = (e: React.TouchEvent) => { dragStart.current = e.touches[0].clientX }
+  const onTouchStart = (e: React.TouchEvent) => {
+    dragStart.current = e.touches[0].clientX
+    dragging.current = false
+  }
   const onTouchEnd = (e: React.TouchEvent) => {
     if (dragStart.current === null) return
     const delta = dragStart.current - e.changedTouches[0].clientX
+    dragging.current = Math.abs(delta) > 5
     if (Math.abs(delta) > 50) goTo(delta > 0 ? active + 1 : active - 1)
     dragStart.current = null
   }
@@ -81,8 +87,11 @@ export function SafetyFinest() {
             transition: 'transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
           }}
         >
-          {cards.map((card) => (
-            <div key={card.id} className="shrink-0 w-[clamp(343px,85vw,615px)]">
+          {cards.map((card, index) => (
+            <a key={card.id} href={CAMERON_BALLOONS_URL} target="_blank" rel="noreferrer" draggable={false}
+              aria-label={`${card.title} · Cameron Balloons`} tabIndex={active === index ? 0 : -1}
+              onClick={event => { if (event.detail > 0 && dragging.current) event.preventDefault() }}
+              className="group block shrink-0 w-[clamp(343px,85vw,615px)] rounded-(--radius) focus-visible:outline-2 focus-visible:outline-offset-4">
               <div className="relative overflow-hidden rounded-(--radius) w-full h-[clamp(297px,35vw,434px)]">
                 <CloudinaryPhoto
                   publicId={card.image}
@@ -93,10 +102,10 @@ export function SafetyFinest() {
                 />
               </div>
               <div className="mt-6">
-                <h3 className="text-card-title">{card.title}</h3>
+                <h3 className="text-card-title group-hover:underline">{card.title} <ArrowUpRight size={18} className="inline-block" aria-hidden="true" /></h3>
                 <p className="text-card-body mt-3">{card.description}</p>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>

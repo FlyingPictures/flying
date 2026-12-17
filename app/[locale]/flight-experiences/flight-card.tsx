@@ -2,7 +2,7 @@ import { CloudinaryPhoto } from "@/components/CloudinaryPhoto";
 import { ReservationLink } from "@/components/booking/reservation-link";
 import { Button } from "@/components/ui/button";
 import { getLocale, getTranslations } from "next-intl/server";
-import { packageCovers } from "@/lib/package-photos";
+import { packageCovers, packageCoverPosition } from "@/lib/package-photos";
 import {
   PRODUCT_PRICING,
   getPriceDisplay,
@@ -18,16 +18,6 @@ import {
 import { cn } from "@/lib/utils";
 
 type FlightId = (typeof CATALOG_FLIGHTS)[number];
-
-const IMAGE_POSITION: Partial<Record<FlightId, string>> = {
-  transport: "object-[center_48%]",
-  classic: "object-[center_46%]",
-  journey: "object-center",
-  celebration: "object-[center_60%]",
-  private: "object-center",
-  charter: "object-center",
-  vip: "object-[center_46%]",
-};
 
 const CARD_CATEGORY: Record<FlightId, string> = {
   transport: "complete",
@@ -127,13 +117,13 @@ function FlightCard({
         )}
       >
         <CloudinaryPhoto
-          publicId={packageCovers[id]}
+          publicId={packageCovers[id].publicId}
           alt={getProductName(id, locale)}
           fill
           sizes={featured ? "(max-width: 1023px) 100vw, 760px" : "(max-width: 1023px) 100vw, 620px"}
           className={cn(
             "h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]",
-            IMAGE_POSITION[id],
+            packageCoverPosition[id],
           )}
         />
         <div className="absolute inset-0 bg-linear-to-t from-secondary/85 via-secondary/10 via-55% to-transparent" />

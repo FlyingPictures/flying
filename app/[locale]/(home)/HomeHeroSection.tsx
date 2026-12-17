@@ -2,7 +2,8 @@ import { ArrowDown } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { CameronBalloonsLogo } from "@/components/CameronBalloonsLogo";
 import { HomeStories } from "@/components/stories/HomeStories";
-import { HomeHeroSlideshow } from "@/components/HomeHeroSlideshow";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
+import { IMAGES } from "@/lib/images";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/routing";
 
@@ -14,7 +15,7 @@ export async function HomeHeroSection() {
       <HomeStories />
       <div className="home-hero-body relative isolate flex flex-1 flex-col justify-end overflow-hidden">
         <div className="home-hero-scene absolute inset-x-0 bottom-0 -z-10">
-          <HomeHeroSlideshow />
+          <HeroSlideshow slides={IMAGES.home.hero.slides} sizes="(max-width: 640px) max(100vw, 95svh), 100vw" />
           <div aria-hidden="true" className="home-hero-shade absolute inset-0" />
         </div>
         <div className="home-hero-intro px-5 md:text-center">

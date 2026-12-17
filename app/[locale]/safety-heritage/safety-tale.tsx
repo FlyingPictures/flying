@@ -68,7 +68,8 @@ export function SafetyTale() {
           {cards.map((card) => (
             <div key={card.id} className="shrink-0 w-[clamp(340px,25.35vw,365px)]">
               <div className="relative overflow-hidden rounded-(--radius) w-full h-110">
-                <CloudinaryPhoto publicId={card.image} alt={card.title} fill sizes="365px" className="object-cover w-full h-full pointer-events-none" />
+                <CloudinaryPhoto publicId={card.image.publicId} alt={card.title} fill sizes="(max-width: 1340px) 340px, 365px" aspectRatio={"aspectRatio" in card.image ? card.image.aspectRatio : undefined} className="object-cover w-full h-full pointer-events-none"
+                  gravity={"gravity" in card.image ? card.image.gravity : "center"} />
                 <div className="absolute bottom-0 left-0 right-0 p-5 bg-linear-to-t from-black/80 to-transparent">
                   <div className="flex items-center gap-2 mb-1">
                     <Flag code={card.flag} />

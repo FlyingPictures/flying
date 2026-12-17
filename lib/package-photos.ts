@@ -6,35 +6,46 @@ import { REVIEW_PHOTOS as approved } from "./review-photos";
 
 const previous = IMAGES.product.gallery;
 
-export const packageCovers: Record<ProductSlug, string> = {
-  classic: selected.essential,
-  transport: selected.pyramids,
-  journey: selected.traveler,
-  celebration: selected.celebration,
-  private: previous.private[0],
-  charter: selected.charter,
-  vip: selected.vip,
-  open: previous.open[0],
-  corporate: previous.corporate[0],
-};
-
 type Photo = { publicId: string; caption: { es: string; en: string } };
 
 function photo(publicId: string, es: string, en: string): Photo {
   return { publicId, caption: { es, en } };
 }
 
+function catalogPhoto(publicId: keyof typeof galleryCaptions): Photo {
+  return { publicId, caption: galleryCaptions[publicId] };
+}
+
+export const packageCovers: Record<ProductSlug, Photo> = {
+  classic: photo(selected.essential, "Vuelo Esencial sobre Teotihuacán", "Essential Flight over Teotihuacán"),
+  transport: photo(selected.pyramids, "Las pirámides desde el aire", "The pyramids from the air"),
+  journey: photo(selected.traveler, "Un globo a cuadros azules y amarillos sobre el valle", "A blue and yellow checkered balloon above the valley"),
+  celebration: photo(selected.celebration, "Globos al amanecer junto a un globo a cuadros rojos y blancos", "Balloons at sunrise beside a red and white checkered balloon"),
+  private: catalogPhoto(previous.private[0]),
+  charter: photo(selected.charter, "Un globo multicolor sobre una pirámide de Teotihuacán", "A multicolored balloon above a pyramid at Teotihuacán"),
+  vip: photo(selected.vip, "Un globo naranja en el campo de despegue al amanecer", "An orange balloon on the launch field at sunrise"),
+  open: catalogPhoto(previous.open[0]),
+  corporate: catalogPhoto(previous.corporate[0]),
+};
+
+export const packageCoverPosition: Partial<Record<ProductSlug, string>> = {
+  transport: "object-[center_48%]",
+  classic: "object-[center_46%]",
+  celebration: "object-[center_60%]",
+  vip: "object-[center_46%]",
+};
+
 // Index by the numbered slot in Enrique's review. Unfilled gallery slots retain
 // their existing photos and their original, descriptive captions.
 const reviewedGallery: Partial<Record<ProductSlug, Record<number, Photo>>> = {
   classic: {
-    1: photo(selected.essential, "Vuelo Esencial sobre Teotihuacán", "Essential Flight over Teotihuacán"),
+    1: packageCovers.classic,
     2: photo(selected.takeoff, "El despegue de Flying", "A Flying Pictures balloon takes off"),
     3: photo(approved.b1629, "Brindis al aterrizar", "A toast after landing"),
     4: photo(approved["certificate-group"], "El recuerdo que te llevas", "Flight certificates to take home"),
   },
   transport: {
-    1: photo(selected.pyramids, "Las pirámides desde el aire", "The pyramids from the air"),
+    1: packageCovers.transport,
     2: photo(approved["ground-visit"], "Entrada a la zona arqueológica", "Visiting the archaeological site"),
     3: photo(approved.b3065, "Traslado redondo compartido", "Shared round-trip transport"),
     4: photo(approved["buffet-frame"], "Desayuno completo", "The breakfast buffet"),
@@ -64,9 +75,11 @@ const reviewedGallery: Partial<Record<ProductSlug, Record<number, Photo>>> = {
 };
 
 export function getPackageGallery(slug: ProductSlug): Photo[] {
-  return previous[slug].map((publicId, index) =>
-    reviewedGallery[slug]?.[index + 1] ?? { publicId, caption: galleryCaptions[publicId] }
+  const cover = packageCovers[slug];
+  const gallery = previous[slug].map((publicId, index) =>
+    reviewedGallery[slug]?.[index + 1] ?? catalogPhoto(publicId)
   );
+  return [cover, ...gallery.filter(image => image.publicId !== cover.publicId)];
 }
 
 // A missing step photo is rendered as a numbered marker. Photos from a product

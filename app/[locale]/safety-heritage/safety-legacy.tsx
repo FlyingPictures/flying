@@ -1,6 +1,9 @@
 import { CloudinaryImage } from "@/components/CloudinaryImage";
 import { getTranslations } from "next-intl/server";
 import { IMAGES } from "@/lib/images";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/routing";
+import { ArrowRight } from "lucide-react";
 
 export async function SafetyLegacy() {
   const t = await getTranslations("safety");
@@ -25,6 +28,12 @@ export async function SafetyLegacy() {
           <p className="whitespace-pre-line md:m-8">
             {t("legacy.description")}
           </p>
+
+          <Button asChild variant="secondary">
+            <Link href="/safety-heritage/archive">
+              {t("legacy.archiveLink")} <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </Button>
 
         </div>
 

@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = getProductName(slug, locale);
   const description = data.description.paragraph;
   const url = `${SITE_URL}/${locale}/product/${slug}`;
-  const imageId = packageCovers[slug];
+  const imageId = packageCovers[slug].publicId;
   const ogImage = cloudinaryOgUrl(imageId);
 
   return {

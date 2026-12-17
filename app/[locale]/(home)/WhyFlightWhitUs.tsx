@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { CameronBalloonsLogo } from "@/components/CameronBalloonsLogo";
 import { CloudinaryImage } from "@/components/CloudinaryImage";
+import { ArrowUpRight } from "lucide-react";
+import { CAMERON_BALLOONS_URL } from "@/lib/site-config";
 import { IMAGES } from "@/lib/images";
 
 type Reason = { title: string; description: string }
@@ -13,7 +15,7 @@ type CardProps = {
 }
 
 const Card = ({ publicId, reason, index, titleWidth }: CardProps) => (
-  <article className="flex min-w-0 w-full flex-col items-start">
+  <article className="relative flex min-w-0 w-full flex-col items-start">
     <div className="relative w-full aspect-[374/437] overflow-hidden rounded-(--radius) shrink-0">
       <CloudinaryImage publicId={publicId} alt={reason.title} fill sizes="(max-width: 767px) 90vw, (max-width: 1199px) 30vw, 374px" className="object-cover" />
       <div className="absolute inset-0 bg-linear-to-b from-transparent to-popover-foreground/73 opacity-40" />
@@ -24,6 +26,15 @@ const Card = ({ publicId, reason, index, titleWidth }: CardProps) => (
         <h3 className="text-card-title text-left">{reason.title}</h3>
       </div>
     </div>
+    {index === 0 && (
+      <a href={CAMERON_BALLOONS_URL} target="_blank" rel="noreferrer"
+        aria-label={`${reason.title} · Cameron Balloons`}
+        className="absolute inset-0 z-10 rounded-(--radius) focus-visible:outline-2 focus-visible:outline-offset-4">
+        <span className="absolute top-4 right-4 grid size-9 place-items-center rounded-full bg-black/60 text-white">
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </span>
+      </a>
+    )}
     <p className="text-left mt-4 whitespace-pre-line text-background/85">{reason.description}</p>
   </article>
 )

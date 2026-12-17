@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 import { ReservationLink } from "@/components/booking/reservation-link";
 import { Button } from '@/components/ui/button'
 import { IMAGES } from '@/lib/images'
-import { packageCovers } from '@/lib/package-photos'
+import { packageCovers, packageCoverPosition } from '@/lib/package-photos'
 import { PRODUCT_PRICING, ProductSlug, getPriceDisplay, getProductName } from '@/lib/commercial-config'
 import { Link } from '@/i18n/routing'
 
@@ -23,19 +23,17 @@ const getMiddleIndex = (length: number): number => Math.floor((length - 1) / 2)
 type HomeFlight = {
   slug: Exclude<ProductSlug, 'open' | 'corporate'>
   cat: TabKey
-  image: string
-  imageClassName?: string
   featured?: boolean
 }
 
 const ALL_FLIGHTS: HomeFlight[] = [
-  { slug: 'transport', cat: 'shared', image: packageCovers.transport, imageClassName: 'object-[center_48%]', featured: true },
-  { slug: 'classic', cat: 'shared', image: packageCovers.classic, imageClassName: 'object-[center_42%]' },
-  { slug: 'journey', cat: 'shared', image: packageCovers.journey, imageClassName: 'object-[center_45%]' },
-  { slug: 'celebration', cat: 'private', image: packageCovers.celebration, imageClassName: 'object-[center_60%]' },
-  { slug: 'private', cat: 'private', image: packageCovers.private },
-  { slug: 'charter', cat: 'vip', image: packageCovers.charter },
-  { slug: 'vip', cat: 'vip', image: packageCovers.vip, imageClassName: 'object-[center_46%]', featured: true },
+  { slug: 'transport', cat: 'shared', featured: true },
+  { slug: 'classic', cat: 'shared' },
+  { slug: 'journey', cat: 'shared' },
+  { slug: 'celebration', cat: 'private' },
+  { slug: 'private', cat: 'private' },
+  { slug: 'charter', cat: 'vip' },
+  { slug: 'vip', cat: 'vip', featured: true },
 ]
 
 const getClosestCardIndex = (container: HTMLElement): number => {
@@ -294,11 +292,11 @@ export function FlightExperienceSection() {
             >
               <div className="relative aspect-[16/10] rounded-(--radius) overflow-hidden bg-secondary/10 shadow-[0_18px_50px_rgba(3,48,59,0.12)]">
                 <CloudinaryPhoto
-                  publicId={flight.image}
+                  publicId={packageCovers[flight.slug].publicId}
                   alt={getProductName(flight.slug, locale)}
                   fill
                   sizes="(max-width: 767px) 84vw, (max-width: 1023px) 62vw, 620px"
-                  className={`w-full h-full object-cover ${flight.imageClassName ?? ''}`}
+                  className={`w-full h-full object-cover ${packageCoverPosition[flight.slug] ?? ''}`}
                 />
                 <div
                   aria-hidden="true"

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import Image from "next/image";
+import { GalleryPhoto, galleryThumbnail } from "@/components/GalleryPhoto";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -18,6 +20,7 @@ export function ProductGallery({ slug, subtitle }: { slug: ProductSlug; subtitle
   const locale = useLocale() === "es" ? "es" : "en";
   const t = useTranslations("product.gallery");
   const [index, setIndex] = useState(0);
+  const [openingPreview, setOpeningPreview] = useState({ id: "", url: "" });
   const [expanded, setExpanded] = useState(false);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -83,6 +86,8 @@ export function ProductGallery({ slug, subtitle }: { slug: ProductSlug; subtitle
               <button type="button"
                 onClick={event => {
                   opener.current = event.currentTarget;
+                  const cover = event.currentTarget.querySelector("img");
+                  setOpeningPreview({ id: publicId, url: cover?.complete ? cover.currentSrc : "" });
                   setIndex(i);
                 }}
                 className="group relative overflow-hidden rounded-sm bg-secondary/10 focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-offset-[-4px] focus-visible:outline-primary">
@@ -108,7 +113,8 @@ export function ProductGallery({ slug, subtitle }: { slug: ProductSlug; subtitle
             <Dialog.Close className={control} aria-label={t("close")}><X size={22} /></Dialog.Close>
           </div>
           <div {...gestures} className="relative min-h-24 flex-1 touch-pan-y">
-            <CloudinaryPhoto publicId={photo.publicId} alt={caption} fill priority sizes="100vw" className="object-contain" />
+            <GalleryPhoto key={photo.publicId} src={photo.publicId} alt={caption} fill className="object-contain"
+              next={images[(index + 1) % images.length].publicId} preview={openingPreview.id === photo.publicId ? openingPreview.url : undefined} />
           </div>
           <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-8">
             <div aria-live="polite" aria-atomic="true">
@@ -122,7 +128,7 @@ export function ProductGallery({ slug, subtitle }: { slug: ProductSlug; subtitle
               <button type="button" key={publicId} onClick={() => setIndex(i)} aria-pressed={index === i}
                 aria-label={t("thumbnail", { number: i + 1, caption: caption[locale] })}
                 className="relative h-12 w-[4.5rem] shrink-0 overflow-hidden rounded-lg border-2 border-transparent opacity-65 hover:opacity-100 focus-visible:outline-offset-[-3px] aria-pressed:border-white aria-pressed:opacity-100 sm:h-14 sm:w-20">
-                <CloudinaryPhoto publicId={publicId} alt="" fill aspectRatio="3:2" sizes="80px" className="object-cover" />
+                <Image src={galleryThumbnail(publicId)} unoptimized alt="" fill className="object-cover" />
               </button>
             ))}
           </div>
