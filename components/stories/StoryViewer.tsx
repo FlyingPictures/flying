@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 
 import { ChevronLeft, ChevronRight, Link2, Pause, Play, X } from "lucide-react";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
+import { SITE_LOGO_URL } from "@/lib/site-config";
 import type { Locale } from "@/i18n/config";
 import { storyImageUrl, storyVideoUrl } from "@/lib/cloudinary";
 import { stories, type StoryFrame } from "./catalog";
@@ -103,6 +104,9 @@ export default function StoryViewer({ initial, locale, label, onClose, onSeen }:
   const { group, index } = position;
   const story = stories[group];
   const t = copy[locale];
+  const destination = story.pageLink ?? (story.packageSlug ? {
+    href: `/product/${story.packageSlug}`, label: { es: copy.es.viewPackage, en: copy.en.viewPackage },
+  } : undefined);
   const lastFrame = index === story.frames.length - 1;
   const finish = lastFrame && group === stories.length - 1;
 
@@ -300,7 +304,7 @@ export default function StoryViewer({ initial, locale, label, onClose, onSeen }:
             </span>)}
           </div>
           <div className={styles.controls}>
-            <Image className={styles.avatar} unoptimized src="/favicon.svg" alt="" width={32} height={32} />
+            <Image className={styles.avatar} unoptimized src={SITE_LOGO_URL} alt="" width={32} height={32} />
             <div className={styles.byline}><b>Flying Pictures</b><span>{story.label[locale]}</span></div>
             <button type="button" aria-label={paused ? t.play : t.pause} onClick={() => setPaused(!paused)}>
               {paused ? <Play /> : <Pause />}
@@ -309,10 +313,10 @@ export default function StoryViewer({ initial, locale, label, onClose, onSeen }:
           </div>
         </div>
         <div className={styles.footer}>
-          {story.packageSlug && (
-            <Link className={styles.packageLink} href={`/product/${story.packageSlug}`} prefetch={false}
+          {destination && (
+            <Link className={styles.packageLink} href={destination.href} prefetch={false}
               onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) setPaused(true); }}>
-              <Link2 size={17} aria-hidden="true" />{t.viewPackage}
+              <Link2 size={17} aria-hidden="true" />{destination.label[locale]}
             </Link>
           )}
           <button type="button" disabled={group === 0 && index === 0} aria-label={t.prev} onClick={() => move(false)}><ChevronLeft /></button>

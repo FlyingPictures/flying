@@ -1,7 +1,7 @@
 .rail {
   --diameter: clamp(2.95rem, 17vw, 5.25rem);
   flex: none;
-  background: var(--background);
+  background: transparent;
   display: flex;
   align-items: flex-start;
   justify-content: safe center;
@@ -60,10 +60,9 @@
     --diameter: 5rem;
     position: absolute;
     z-index: 1;
-    inset: 10.2rem 0 auto;
+    inset: 8.75rem 0 auto;
     justify-content: flex-start;
     padding: .25rem max(3.8vw, calc((100vw - 90rem) / 2)) .65rem;
-    background: transparent;
   }
   .preview { color: white; }
   .preview > span:last-child { text-shadow: 0 1px 2px rgb(8 23 30 / .23); }
@@ -75,29 +74,13 @@
   .rail { --diameter: 3.75rem; }
 }
 
-/* Put the optical surface on its own layer so the modal keeps its viewport positioning. */
-@media (max-width: 63.999rem) and (hover: none) and (pointer: coarse) {
+@media (width < 64rem) {
   .rail {
     --diameter: var(--story-diameter);
-    position: relative;
-    inset: auto;
-    isolation: isolate;
-    justify-content: safe center;
-    gap: calc(var(--diameter) * .13);
-    padding: 10px max(.5rem, env(safe-area-inset-right)) 11px max(.5rem, env(safe-area-inset-left));
-    background: transparent;
-  }
-  .rail::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(155deg, rgb(187 206 242 / .15), rgb(73 92 127 / .10) 60%, rgb(115 139 178 / .12)), rgb(34 46 65 / .34);
-    box-shadow: inset 0 -1px rgb(212 229 253 / .29);
+    padding-block: 18px 11px;
   }
   .preview { color: white; }
-  .preview > span:last-child { text-shadow: 0 1px 2px rgb(13 22 38 / .6); }
+  .preview > span:last-child { text-shadow: 0 1px 3px rgb(0 14 28 / .85); }
   .preview:focus-visible { outline-color: white; }
   .ring img { border-color: rgb(49 60 76 / .9); }
 }

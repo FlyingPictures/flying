@@ -26,6 +26,7 @@
   },
   {
     "id": "jet-news-2004",
+    "pageLink": { "href": "/safety-heritage/archive", "label": { "es": "Descubre nuestra historia", "en": "Discover our story" } },
     "label": { "es": "Archivo", "en": "Archive" },
     "cover": "flying-stories/2026-11/archive-cover",
     "frames": [
@@ -42,6 +43,7 @@
   },
   {
     "id": "named-balloons",
+    "pageLink": { "href": "/safety-heritage#flota", "label": { "es": "Conoce a los gigantes amables", "en": "Meet the gentle giants" } },
     "label": { "es": "La flota", "en": "Our fleet" },
     "cover": "flying-stories/2026-11/fleet-cover",
     "frames": [
@@ -67,6 +69,7 @@
   },
   {
     "id": "dawn-valley",
+    "pageLink": { "href": "/safety-heritage/archive#voces-de-viajeros", "label": { "es": "Ver videos de viajeros", "en": "Watch traveller videos" } },
     "label": { "es": "Viajeros", "en": "Guest stories" },
     "cover": "flying-stories/2026-11/dawn-cover",
     "frames": [
