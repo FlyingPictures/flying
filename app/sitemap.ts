@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/site-config';
+import { archiveCover, archiveGallery, archiveRecordPath } from '@/lib/archive-index';
 import { PRODUCTS } from '@/types/product';
 
 // Rutas estáticas de la aplicación
@@ -10,6 +11,7 @@ const staticRoutes = [
   '/flight-experiences',
   '/plan-your-visit',
   '/safety-heritage',
+  '/safety-heritage/archive',
   '/legal/terms',
   '/legal/privacy',
   '/legal/cancellation',
@@ -40,6 +42,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       });
     });
   });
+
+  for (const piece of [archiveCover, ...archiveGallery]) {
+    const path = archiveRecordPath(piece.id);
+    const languages = Object.fromEntries(routing.locales.map(locale => [locale, `${SITE_URL}/${locale}${path}`]));
+    for (const locale of routing.locales) {
+      routes.push({ url: languages[locale], images: [piece.image], alternates: { languages } });
+    }
+  }
 
   return routes;
 }

@@ -1,0 +1,16 @@
+.record { max-width: 88rem; margin: auto; padding: clamp(6.5rem, 10vw, 10rem) clamp(1.2rem, 4vw, 4rem) 5rem; color: var(--secondary); }
+.record a { display: inline-flex; align-items: center; gap: .35rem; text-decoration: underline; text-underline-offset: .22em; }
+.back, .meta, .record figcaption { font-size: .85rem; }
+.spread { display: grid; grid-template-columns: 3fr 2fr; gap: clamp(2rem, 5vw, 5rem); margin-top: 2rem; }
+.record .image { display: block; position: relative; height: min(70svh, 50rem); background: #e9e5dc; border-radius: .5rem; }
+.image img { object-fit: contain; padding: .8rem; }
+.record figcaption { margin-top: .5rem; }
+.spread header { align-self: center; }
+.spread h1 { margin: .65rem 0 1.3rem; font-size: clamp(2rem, 4vw, 4.5rem); line-height: 1.06; text-align: left; }
+.spread p { line-height: 1.65; }
+.spread header a { margin: 1rem .8rem 0 0; }
+@media (max-width: 760px) {
+  .spread { grid-template-columns: 1fr; gap: 1.25rem; }
+  .record .image { height: min(55svh, 68rem); }
+}
+.openLabel { position: absolute; right: .8rem; bottom: .8rem; padding: .5rem 1rem; border-radius: 2rem; background: #112f38; color: white; font-size: .875rem; }

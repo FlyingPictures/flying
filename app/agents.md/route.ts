@@ -47,6 +47,8 @@ export function GET() {
       pageLinks("Comparar experiencias", "/flight-experiences"),
       pageLinks("Preparar la visita, clima y punto de encuentro", "/plan-your-visit"),
       pageLinks("Seguridad y trayectoria", "/safety-heritage"),
+      pageLinks("Nuestra historia · Cameron Balloons en México, el globo de Telcel, misión y visión, documentales de Sean Byrne y filmografía", "/safety-heritage/archive"),
+      pageLinks("Fichas del archivo fotográfico en Markdown", "/safety-heritage/archive/fichas.md"),
       pageLinks("Contacto y ubicación", "/contact"),
       pageLinks("Cancelaciones y reprogramaciones", "/legal/cancellation"),
       pageLinks("Términos de servicio", "/legal/terms"),
