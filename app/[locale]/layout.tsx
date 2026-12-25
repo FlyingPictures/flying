@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/footer";
 import Navbar from "@/components/layout/navbar";
 import { FloatingBar } from "@/components/layout/floating-bar";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
+import { GoogleTagManager } from "@/components/analytics/google-tag-manager";
 import {
   StructuredData,
   getOrganizationSchema,
@@ -119,6 +120,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <PeekScript />
 
       <Suspense fallback={null}>
+        <GoogleTagManager />
         <GoogleAnalytics />
       </Suspense>
 
